@@ -2,320 +2,1261 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Good for Now</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Bodoni:wght@400;600&family=Roboto:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Jost:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a fixed chapter bar over a continuous drafting grid; each chapter is a scrolly —
+   story steps scroll in the left column while the chart card stays pinned on the right. */
+:root {
+  --paper: #FFFFFF;
+  --gridline: #E5ECF7;
+  --ink: #2B2118;
+  --walnut: #4A2C1D;
+  --muted: #6B625A;
+  --rule: #E6DED2;
+  --card: #FFFFFF;
+  --ember: #C8572B;
+  --ochre: #A87814;
+  --ochre-text: #7A5710;
+  --teal: #0F7B83;
+  --moss: #6F7F3E;
+  --n1: #8C8174;
+  --n2: #A79D90;
+  --n3: #BDB3A6;
+  --n4: #D6CDBF;
+  --empty: #EFEAE2;
+  /* role aliases kept so the chart code reads the same */
+  --brown: var(--walnut);
+  --ember-soft: var(--ember);
+  --terra: var(--ember);
+  --metal: var(--n1);
+  --other: var(--n4);
+  --tan: var(--walnut);
+  --plastic: var(--n3);
+  --moss-dark: var(--moss);
+  --shadow: 0 1px 2px rgba(43,33,24,.06), 0 8px 24px rgba(43,33,24,.08);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --hdr: 58px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--gridline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gridline) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.js.gated, .js.gated body { overflow: hidden; height: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
 
-<header class="site-header">
-  <a href="#landing" aria-label="Good for Now — home"><img class="logo" src="assets/logo.svg" alt="" width="40" height="35"></a>
-  <nav class="site-nav" aria-label="Chapters">
-    <ul>
-      <li><a href="#landing" data-nav="landing">01</a></li>
-      <li><a href="#construction" data-nav="construction">Construction</a></li>
-      <li><a href="#purchase" data-nav="purchase">Purchase</a></li>
-      <li><a href="#use" data-nav="use">Use</a></li>
-      <li><a href="#move" data-nav="move">Move</a></li>
-      <li><a href="#disposal" data-nav="disposal">Disposal</a></li>
-      <li><a href="#resources" data-nav="resources">Resources</a></li>
-    </ul>
-  </nav>
+/* ---------- landing ---------- */
+#landing {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding-block: 48px;
+}
+.js #landing {
+  position: fixed; inset: 0; z-index: 50; overflow: auto;
+  background-color: var(--paper);
+  background-image: inherit; background-size: 24px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 48px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+}
+.js #landing { background-image: linear-gradient(var(--gridline) 1px, transparent 1px), linear-gradient(90deg, var(--gridline) 1px, transparent 1px); }
+.landing-inner {
+  width: 100%; max-width: 1200px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px; align-items: center;
+}
+.landing-text { display: grid; gap: 20px; min-width: 0; }
+.landing-text h1 {
+  font-family: var(--serif); font-weight: 600; color: var(--walnut);
+  font-size: clamp(52px, 7vw, 92px); line-height: 1; margin: 0; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.landing-text .dek { font-family: var(--sans); font-size: clamp(20px, 2vw, 26px); line-height: 1.3; margin: 0; }
+.landing-text p { margin: 0; max-width: 58ch; }
+.landing-art img { width: 100%; height: auto; display: block; }
+.start {
+  justify-self: start; margin-top: 8px;
+  font-family: var(--sans); font-weight: 500; font-size: 18px;
+  background: var(--walnut); color: #FFFFFF; border: 0; border-radius: 8px;
+  padding: 12px 28px; cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.start:hover { background: #5E3826; transform: translateY(-1px); }
+.start span { display: inline-block; transition: transform .2s ease; }
+.start:hover span { transform: translateX(3px); }
+
+/* ---------- header ---------- */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-110%);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.bar.on { transform: translateY(0); }
+.bar-inner {
+  max-width: 1280px; margin: 0 auto; height: var(--hdr);
+  display: flex; align-items: center; gap: 24px;
+}
+.wordmark {
+  font-family: var(--serif); font-weight: 600; font-size: 22px; color: var(--walnut);
+  background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap;
+}
+.bar nav { margin-left: auto; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a {
+  font-family: var(--sans); font-size: 14px; text-decoration: none; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  transition: background-color .25s ease, color .25s ease;
+}
+.bar nav a:hover { color: var(--ink); background: var(--empty); }
+.bar nav a.active { color: #FFFFFF; background: var(--walnut); }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ember); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ---------- chapters ---------- */
+main { max-width: 1280px; margin: 0 auto; padding-top: var(--hdr); }
+.chapter { padding-block: 12vh 4vh; }
+.chapter-head { display: grid; gap: 10px; max-width: 760px; padding-block: 8vh 4vh; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ember); }
+.chapter-head h2 {
+  font-family: var(--serif); font-weight: 600; color: var(--walnut);
+  font-size: clamp(44px, 6vw, 72px); line-height: 1.02; margin: 0; text-wrap: balance;
+}
+.chapter-head .dek { font-family: var(--sans); font-size: clamp(19px, 2vw, 24px); line-height: 1.3; margin: 0; }
+
+.scrolly {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px; position: relative;
+}
+.steps { min-width: 0; }
+.steps::after { content: ""; display: block; height: 28vh; }
+.step { min-height: 72vh; display: flex; align-items: center; }
+.step:first-child { min-height: 60vh; }
+/* body text sits in white boxes so it reads cleanly over the grid */
+.text-box { background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+.landing-box { display: grid; gap: 14px; max-width: 62ch; padding: 22px 26px; }
+.step-body { max-width: 44ch; display: grid; gap: 14px; will-change: opacity, transform;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow); padding: 22px 26px; }
+.step-body p { margin: 0; }
+.step-body .pull { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.35; color: var(--walnut); }
+.stage {
+  position: sticky; top: calc(var(--hdr) + 24px);
+  height: calc(100vh - var(--hdr) - 48px);
+  min-height: 420px;
+  display: flex; align-items: center; justify-content: center;
+}
+.card {
+  width: 100%; height: 100%;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow);
+  padding: 24px 26px 18px; display: flex; flex-direction: column; gap: 6px; min-height: 0;
+}
+.card h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.card .sub { font-family: var(--sans); font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0; }
+.card .note { font-family: var(--mono); font-size: 11px; line-height: 1.5; color: var(--muted); margin: 0; }
+.chart { flex: 1; min-height: 0; position: relative; }
+.chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.art { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.art img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.art.build { position: relative; }
+.art.build .layer { position: absolute; inset: 0; margin: auto; transition: opacity .7s ease; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { width: 14px; height: 14px; }
+
+svg text { font-family: var(--sans); }
+.axis-label { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
+.direct-label { font-size: 13px; fill: var(--ink); }
+.annot { font-size: 12.5px; fill: var(--ink); }
+.annot-strong { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.gridline { stroke: var(--rule); stroke-width: 1; }
+.fade { transition: opacity .5s ease; }
+
+/* materials */
+.mat-figure { flex: 1; min-height: 0; }
+.mat-bar { display: flex; height: 34px; gap: 2px; margin-top: 4px; }
+.mat-bar button {
+  border: 0; padding: 0; cursor: pointer; border-radius: 2px;
+  transition: opacity .35s ease, box-shadow .35s ease;
+}
+.mat-bar button.on { box-shadow: inset 0 0 0 2px var(--ink); }
+.mat-bar.focus button:not(.on) { opacity: .35; }
+.mat-labels { display: flex; justify-content: space-between; gap: 8px; font-family: var(--sans); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.mat-labels button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); }
+.mat-labels button.on { color: var(--ink); font-weight: 500; }
+.matcard { border: 1px solid var(--rule); background: var(--card); box-shadow: var(--shadow); padding: 20px 22px; display: grid; gap: 10px; }
+.matcard .mhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.matcard .mname { font-family: var(--sans); font-weight: 500; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; }
+.matcard .mpct { font-family: var(--sans); font-weight: 600; font-size: 26px; font-variant-numeric: tabular-nums; }
+.matcard .mpct small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); text-align: right; }
+.matcard h4 { font-family: var(--sans); font-weight: 500; font-size: 15px; margin: 0; }
+.matcard p { font-family: var(--sans); font-size: 15px; line-height: 1.5; margin: 0; color: var(--ink); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+
+/* disposal */
+.stepper { display: flex; align-items: center; gap: 0; position: relative; margin: 6px 0 4px; }
+.stepper::before { content: ""; position: absolute; left: 6px; right: 6px; top: 7px; height: 2px; background: var(--empty); }
+.stepper .track-fill { position: absolute; left: 6px; top: 7px; height: 2px; background: var(--walnut); transition: width .6s ease; }
+.stepper button {
+  position: relative; flex: 1; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
+  display: grid; justify-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+}
+.stepper button:first-of-type { justify-items: start; }
+.stepper button:last-of-type { justify-items: end; }
+.stepper button i { width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 2px solid var(--n3); transition: all .3s ease; }
+.stepper button.on { color: var(--ink); font-weight: 600; }
+.stepper button.on i { background: var(--walnut); border-color: var(--walnut); transform: scale(1.25); }
+.waffle-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 170px; grid-template-rows: minmax(0, 1fr); gap: 18px; align-items: end; }
+.waffle-wrap .chart { height: 100%; align-self: stretch; }
+.total { font-family: var(--sans); font-weight: 600; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.total-ctx { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.wlegend { display: grid; gap: 12px; font-family: var(--sans); font-size: 13.5px; align-self: center; }
+.wlegend b { font-weight: 500; display: block; }
+.wlegend small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* rings */
+.ring-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
+.ring-key .pair { display: inline-flex; gap: 2px; margin-right: 4px; }
+.ring-key .pair i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* closing: one centred reading column, each paragraph fades up as it arrives */
+.closing .chapter-head { margin-inline: auto; text-align: center; max-width: 680px; }
+.closing-body { max-width: 66ch; margin: 2vh auto 14vh; display: grid; gap: 1.4em; font-size: 20px; line-height: 1.65;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow); padding: clamp(24px, 5vw, 56px); }
+.closing-body p { margin: 0; }
+.closing-body .pull { font-style: italic; font-size: 28px; line-height: 1.35; color: var(--walnut); text-align: center; padding-block: 3vh; text-wrap: balance; }
+.closing-body .last { font-size: 22px; color: var(--walnut); }
+.closing-body .coda { font-style: italic; font-size: 24px; line-height: 1.35; color: var(--walnut); text-align: center; padding-top: 1.5vh; }
+.closing-body .stat { font-family: var(--sans); font-weight: 600; color: var(--ember); }
+
+/* resources: three field-guide cards */
+.resources { padding-bottom: 6vh; }
+.resources .chapter-head { margin-inline: auto; text-align: center; max-width: 720px; }
+.res-intro { max-width: 62ch; margin: 0 auto 5vh; text-align: center; font-size: 19px; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+.res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1180px; margin: 0 auto; align-items: stretch; }
+.res-card { background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow); padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 14px; border-top: 4px solid var(--accent, var(--ember)); }
+.res-card .num { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, var(--ember)); }
+.res-card h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.15; margin: 0; color: var(--walnut); }
+.res-card .lede { font-family: var(--sans); font-size: 15.5px; line-height: 1.45; margin: 0; color: var(--muted); }
+.res-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 16.5px; line-height: 1.5; }
+.res-card li { position: relative; padding-left: 20px; }
+.res-card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, var(--ember)); }
+.res-card li b { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--ink); }
+.res-links { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: auto; display: grid; gap: 8px; }
+.res-links h4 { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.res-links a { font-family: var(--sans); font-size: 15px; color: var(--teal); text-decoration: none; display: grid; gap: 1px; }
+.res-links a span { color: var(--muted); font-size: 13px; }
+.res-links a:hover strong, .res-links a:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
+.res-card.buy { --accent: var(--ochre); }
+.res-card.repair { --accent: var(--teal); }
+.res-card.letgo { --accent: var(--ember); }
+
+/* sources */
+.sources { max-width: 820px; padding-block: 8vh 16vh; }
+.sources ol { font-family: var(--sans); font-size: 15px; line-height: 1.6; padding-left: 20px; display: grid; gap: 10px; }
+.colophon { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 32px; }
+
+/* tooltip */
+#tip {
+  position: fixed; z-index: 60; pointer-events: none;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow);
+  border-radius: 4px; padding: 8px 11px; font-family: var(--mono); font-size: 12px; line-height: 1.45;
+  opacity: 0; transform: translateY(4px); transition: opacity .16s ease, transform .16s ease; max-width: 260px;
+}
+#tip.on { opacity: 1; transform: translateY(0); }
+#tip b { font-weight: 500; }
+#tip .m { color: var(--muted); }
+#tip table { border-collapse: collapse; margin-top: 4px; font-variant-numeric: tabular-nums; }
+#tip td { padding: 1px 0; }
+#tip td + td { padding-left: 12px; text-align: right; }
+
+/* ---------- narrow screens: chart pins on top, steps slide over it as cards ---------- */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .res-grid { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
+}
+@media (max-width: 860px) {
+  body { font-size: 17.5px; }
+  .landing-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .landing-art { order: -1; max-width: 520px; }
+  .bar nav a { padding: 6px 9px; font-size: 13px; }
+  .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .stage { grid-row: 1; height: 58vh; min-height: 320px; top: calc(var(--hdr) + 8px); z-index: 0; }
+  .steps { grid-row: 2; position: relative; z-index: 1; margin-top: -12vh; }
+  .step { min-height: 92vh; align-items: flex-end; }
+  .step:first-child { min-height: 70vh; }
+  .step-body { max-width: none; background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow); padding: 16px 18px; }
+  .matcard { box-shadow: none; border: 0; padding: 0; }
+  .card { padding: 16px 16px 12px; }
+  .card h3 { font-size: 20px; }
+  .card .note { display: none; }
+  .waffle-wrap { grid-template-columns: minmax(0, 1fr); }
+  .wlegend { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-self: start; }
+  .res-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .res-card { padding: 22px 20px 18px; }
+  .res-intro { font-size: 17.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar, .fade, .start, .stepper .track-fill, .mat-bar button, #tip { transition: none; }
+}
+</style>
+
+<div id="tip" role="tooltip"></div>
+
+<!-- ================= LANDING ================= -->
+<section id="landing" aria-label="Introduction">
+  <div class="landing-inner">
+    <div class="landing-text">
+      <h1>Good for Now</h1>
+      <p class="dek">The lifecycle of a dresser in the age of fast furniture</p>
+      <div class="text-box landing-box">
+        <p>Think about the last piece of furniture you bought. You probably considered its price, appearance, and how quickly you could get it home. But did you think about where it came from, what it was made of, or what would happen when you no longer needed it?</p>
+        <p>In an age of inexpensive, mass-produced furniture, convenience often shapes the way we furnish our homes. But every piece of furniture has a story that extends far beyond the moment we purchase it.</p>
+        <p>Follow the lifecycle of an ordinary dresser to explore how the decisions we make about furniture influence its journey from production to disposal, and what it really means to buy something that's <em>good for now</em>.</p>
+      </div>
+      <button class="start" id="start" type="button">Start the journey <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="landing-art"><img src="assets/dresser.webp" alt="Illustration of a six-drawer dresser" width="1330" height="1034"></div>
+  </div>
+</section>
+
+<!-- ================= HEADER ================= -->
+<header class="bar" id="bar">
+  <div class="bar-inner">
+    <button class="wordmark" id="home" type="button" aria-label="Back to the start">Good for Now</button>
+    <nav aria-label="Chapters">
+      <a href="#construction" data-ch="construction">Made</a>
+      <a href="#purchase" data-ch="purchase">Bought</a>
+      <a href="#use" data-ch="use">Used</a>
+      <a href="#move" data-ch="move">Moved</a>
+      <a href="#disposal" data-ch="disposal">Discarded</a>
+      <a href="#resources" data-ch="resources">Resources</a>
+      <a href="#sources" data-ch="sources">Sources</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
 </header>
 
-<main>
+<main id="story">
 
-<!-- ============ Landing (120:1475) ============ -->
-<section class="frame" id="landing" data-chapter="landing">
-  <div class="stage">
-    <div class="grid-bg" style="left:-2px;top:-14px"><img src="assets/grid-bg.png" alt=""></div>
-    <h1 class="display display-lg" style="left:135px;top:194px;margin:0">Good for Now</h1>
-    <p class="kicker kicker-lg" style="left:135px;top:307px;width:912px;color:var(--ink-warm)">The Lifecycle of a Dresser in the age of fast furniture</p>
-    <div class="body body-lg" style="left:135px;top:384px;width:649px">
-      <p>Think about the last piece of furniture you bought. You probably considered its price, appearance, and how quickly you could get it home. But did you think about where it came from, what it was made of, or what would happen when you no longer needed it?</p>
-      <p>In an age of inexpensive, mass-produced furniture, convenience often shapes the way we furnish our homes. But every piece of furniture has a story that extends far beyond the moment we purchase it.</p>
-      <p>Follow the lifecycle of an ordinary dresser to explore how the decisions we make about furniture influence its journey from production to disposal, and what it really means to buy something that's <em>good for now</em>.</p>
+<!-- ================= 01 CONSTRUCTION ================= -->
+<section class="chapter" id="construction">
+  <div class="chapter-head">
+    <span class="eyebrow">01 · Made</span>
+    <h2>Made far from home</h2>
+    <p class="dek">Where does a dresser come from?</p>
+  </div>
+
+  <div class="scrolly" data-chart="stream">
+    <div class="steps">
+      <div class="step" data-state="all"><div class="step-body">
+        <p>Before a dresser arrives at your doorstep, sits on a showroom floor, or appears in a secondhand listing, it has already traveled a considerable distance.</p>
+      </div></div>
+      <div class="step" data-state="all"><div class="step-body">
+        <p>Its story begins long before you start searching for it. Somewhere, raw materials are harvested, processed, and transformed into the panels, drawers, and hardware that will eventually become a piece of bedroom furniture. These components may pass through several factories and cross multiple borders before reaching the place where they're assembled, packaged, and shipped.</p>
+      </div></div>
+      <div class="step" data-state="vietnam"><div class="step-body">
+        <p>For much of the furniture sold in the United States, this process takes place overseas. Over the past several decades, furniture manufacturing has become increasingly globalized, with production concentrated in countries where materials, labor, and manufacturing infrastructure can support large-scale production.</p>
+      </div></div>
     </div>
-    <img class="cover" src="assets/dresser-hero.png" alt="Line drawing of a six-drawer dresser" style="left:833px;top:476px;width:510px;height:397px">
-    <a class="cta" href="#construction" style="left:600px;top:926px">Start the journey</a>
+    <div class="stage"><div class="card">
+      <h3>Vietnam now supplies more than half of America's wooden bedroom furniture</h3>
+      <p class="sub">U.S. import value by country, 2010–2025. Each stream's width is that country's import value; hover for its share.</p>
+      <div class="chart" id="stream"></div>
+      <p class="note">Source: U.S. Census Bureau trade data, U.S. imports of wooden bedroom furniture (HS 940350), 2010–2025.</p>
+    </div></div>
+  </div>
+
+  <div class="scrolly" data-chart="lines">
+    <div class="steps">
+      <div class="step" data-state="draw"><div class="step-body">
+        <p>But the geography of furniture production isn't fixed. As manufacturing costs, trade policies, and global supply chains change, so do the countries supplying American homes.</p>
+      </div></div>
+      <div class="step" data-state="focus"><div class="step-body">
+        <p>The dresser you're considering might have been manufactured in Vietnam, China, Malaysia, or somewhere else entirely. Its country of origin is just one part of a much longer journey, but it offers a starting point for understanding how an ordinary household object becomes available to purchase.</p>
+      </div></div>
+      <div class="step" data-state="annotate"><div class="step-body">
+        <p>Looking at U.S. imports of wooden bedroom furniture between 2010 and 2025 reveals how the sources of the furniture entering American markets have changed over time. Behind each shift is a larger story about how furniture is produced, transported, and ultimately made available to consumers.</p>
+      </div></div>
+    </div>
+    <div class="stage"><div class="card">
+      <h3>Imports from Vietnam doubled while imports from China all but disappeared</h3>
+      <p class="sub">Import value, millions of U.S. dollars. Hover for each year.</p>
+      <div class="chart" id="lines"></div>
+      <p class="note">Source: U.S. Census Bureau trade data, U.S. imports of wooden bedroom furniture (HS 940350), 2010–2025.</p>
+    </div></div>
   </div>
 </section>
 
-<!-- ============ Construction 1 (120:1452) ============ -->
-<section class="frame" id="construction" data-chapter="construction">
-  <div class="stage">
-    <div class="grid-bg" style="left:-7px;top:-29px"><img src="assets/grid-bg.png" alt=""></div>
-    <div style="left:787px;top:148px;width:562px;height:843px;background:#fff;border:1px solid var(--brand)"></div>
-    <h2 class="display" style="left:78px;top:196px;margin:0">Where does it start?</h2>
-    <p class="kicker" style="left:90px;top:309px;width:717px">A look at the origins<br>of modern furniture production</p>
-    <div class="body" style="left:90px;top:398px;width:427px">
-      <p>Before a dresser arrives at your doorstep, sits on a showroom floor, or appears in a secondhand listing, it has already traveled a considerable distance.</p>
-      <p>Its story begins long before you start searching for it. Somewhere, raw materials are harvested, processed, and transformed into the panels, drawers, and hardware that will eventually become a piece of bedroom furniture. These components may pass through several factories and cross multiple borders before reaching the place where they're assembled, packaged, and shipped.</p>
-      <p>For much of the furniture sold in the United States, this process takes place overseas. Over the past several decades, furniture manufacturing has become increasingly globalized, with production concentrated in countries where materials, labor, and manufacturing infrastructure can support large-scale production.</p>
+<!-- ================= 02 PURCHASE ================= -->
+<section class="chapter" id="purchase">
+  <div class="chapter-head">
+    <span class="eyebrow">02 · Bought</span>
+    <h2>The price of convenience</h2>
+    <p class="dek">How do we decide what we buy?</p>
+  </div>
+
+  <div class="scrolly" data-chart="build">
+    <div class="steps">
+      <div class="step" data-state="flat"><div class="step-body">
+        <p>You've moved into a new apartment. Your clothes remain in an assortment of suitcases and cardboard boxes strewn around the perimeter of your bedroom and closet. You've gotten most of the big-ticket furniture items crossed off your list, and know that a dresser will help your new bedroom feel more like a home rather than a temporary dwelling.</p>
+      </div></div>
+      <div class="step" data-state="flat"><div class="step-body">
+        <p>It's Saturday, and you're perusing Facebook Marketplace on your phone with a cup of takeout coffee from the deli next door. You type “dresser” into the search bar, and a grid of various wood-brown shapes of varying sizes fills the screen. The figures following the dollar signs range from two digits to four, while the quality of the photos varies from meticulously staged to AI-generated to haphazardly snapped pictures taken in the midst of somebody else's move.</p>
+      </div></div>
+      <div class="step" data-state="flat"><div class="step-body">
+        <p>A solid-wood dresser catches your eye. It's older, with a few scratches along the edges and hardware that looks like it's been replaced at least once. The price is reasonable, and the seller promises “well loved but plenty of life left.” It's located on the other side of the city, and the listing specifies that you'll need to bring someone to help carry it down two flights of stairs. You don't have a truck, and the thought of asking a friend to spend their Saturday helping you puts a shame-shaped pit in your stomach.</p>
+      </div></div>
+      <div class="step" data-state="built"><div class="step-body">
+        <p>You hit send on the auto-generated “Hi, is this available?” and close the Facebook app. You open your laptop and halfheartedly type “dresser” into Chrome. Within minutes, you find something similar in size and appearance. It's made from engineered wood, arrives flat-packed, and can be delivered directly to your apartment. There's no need to borrow a vehicle, arrange a pickup, or coordinate with a stranger. You could order it today and have your clothes put away by next weekend.</p>
+      </div></div>
     </div>
-    <p class="axis" style="left:1018px;top:995px">share of U.S. Import value</p>
-    <p class="axis" style="left:1289px;top:170px">2025</p>
-    <p class="axis" style="left:1289px;top:330px">2022</p>
-    <p class="axis" style="left:1289px;top:490px">2019</p>
-    <p class="axis" style="left:1289px;top:650px">2016</p>
-    <p class="axis" style="left:1289px;top:810px">2013</p>
-    <p class="axis" style="left:1292px;top:970px">2010</p>
-    <div style="left:934px;top:148px;width:323px;height:843px;display:flex;align-items:center;justify-content:center">
-      <div class="rot-90" style="position:relative;flex:none;width:843px;height:323px;overflow:hidden">
-        <img src="assets/steamgraph.png" alt="Streamgraph of U.S. wooden bedroom furniture import share by country, 2010–2025; Vietnam dominates and grows" style="position:absolute;top:0;left:-2.44%;width:104.7%;height:100%;max-width:none">
+    <div class="stage"><div class="art build"><img class="layer" id="build-flat" src="assets/flatpack.webp" alt="Illustration of flat-pack dresser panels, an assembled cabinet, an instruction booklet, a screw and a drawer" loading="lazy" width="3100" height="2606"><img class="layer" id="build-done" src="assets/built.webp" alt="Illustration of the finished dresser with a framed picture, a candle and a lamp on top" loading="lazy" width="3100" height="2606" style="opacity:0"></div></div>
+  </div>
+
+  <div class="scrolly" data-chart="prices">
+    <div class="steps">
+      <div class="step" data-state="secondhand"><div class="step-body">
+        <p>The choice seems straightforward, until you begin comparing prices. Some secondhand dressers cost more than brand-new ones. Others are listed for the price of dinner and drinks.</p>
+      </div></div>
+      <div class="step" data-state="both"><div class="step-body">
+        <p>And price is only part of the equation. A cheaper dresser might require hours of assembly, while a more expensive secondhand piece could last through several more moves. One comes with the convenience of delivery, the other with the uncertainty of arranging transportation. One arrives in pieces, the other has already spent years holding someone else's belongings.</p>
+      </div></div>
+      <div class="step" data-state="medians"><div class="step-body">
+        <p class="pull">So what does a dresser actually cost?</p>
+      </div></div>
+      <div class="step" data-state="quarter"><div class="step-body">
+        <p>The answer depends on more than the number printed beside the dollar sign. Looking at asking prices from secondhand marketplaces alongside those from online retailers reveals just how wide the range of options can be, and how little the price alone tells us about what we're buying.</p>
+      </div></div>
+    </div>
+    <div class="stage"><div class="card">
+      <h3>A secondhand solid-wood dresser costs about a quarter of a new one</h3>
+      <p class="sub">Solid-wood dressers on Marketplace have a median asking price of $380, compared with $1,599 new. Particleboard is cheaper either way: $100 secondhand vs. $278 new.</p>
+      <div class="legend" aria-hidden="true">
+        <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="#6B625A"/></svg>Solid wood</span>
+        <span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.6" fill="#FFFFFF" stroke="#6B625A" stroke-width="1.8"/></svg>Particleboard</span>
+        <span><svg viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="#2B2118"/></svg>Median</span>
       </div>
-    </div>
-    <img src="assets/legend-frame.svg" alt="" style="left:787px;top:778px;width:147.4px;height:213.4px;margin-top:-0.4px">
-    <div class="legend-swatch" style="left:822px;top:800px;background:#d16a43"></div>
-    <div class="legend-swatch" style="left:822px;top:830px;background:#b8b4a9"></div>
-    <div class="legend-swatch" style="left:822px;top:860px;background:#8b9947"></div>
-    <div class="legend-swatch" style="left:822px;top:890px;background:#456b8c"></div>
-    <div class="legend-swatch" style="left:822px;top:920px;background:#d9ab45"></div>
-    <div class="legend-swatch" style="left:822px;top:950px;background:#99789d"></div>
-    <div class="legend-list" style="left:851px;top:796px;width:65px">
-      <p>Vietnam</p><p>Other</p><p>Malaysia</p><p>Indonesia</p><p>China</p><p>Canada</p>
-    </div>
+      <div class="chart" id="prices"></div>
+      <p class="note">Each dot is one listing; n = 20 per group (secondhand: 13 solid wood, 7 particleboard; new: 8 solid wood, 12 particleboard). Log scale. Listings are not matched by size or condition. Source: Facebook Marketplace and online retailers (IKEA, Article, Quince, Amazon, Bob's and others), November 2026.</p>
+    </div></div>
   </div>
 </section>
 
-<!-- ============ Construction 2 (120:1428) ============ -->
-<section class="frame" data-chapter="construction">
-  <div class="stage">
-    <div class="grid-bg" style="left:-1px;top:-47px"><img src="assets/grid-bg.png" alt=""></div>
-    <div style="left:616px;top:316px;width:792px;height:412px;background:#fff;border:1px solid var(--brand)"></div>
-    <h2 class="display" style="left:78px;top:196px;margin:0">Where does it start?</h2>
-    <p class="kicker" style="left:90px;top:309px;width:717px">A look at the origins<br>of modern furniture production</p>
-    <div class="body" style="left:90px;top:398px;width:427px">
-      <p>But the geography of furniture production isn't fixed. As manufacturing costs, trade policies, and global supply chains change, so do the countries supplying American homes.</p>
-      <p>The dresser you're considering might have been manufactured in Vietnam, China, Malaysia, or somewhere else entirely. Its country of origin is just one part of a much longer journey, but it offers a starting point for understanding how an ordinary household object becomes available to purchase.</p>
-      <p>Looking at U.S. imports of wooden bedroom furniture between 2010 and 2025 reveals how the sources of the furniture entering American markets have changed over time. Behind each shift is a larger story about how furniture is produced, transported, and ultimately made available to consumers.</p>
-    </div>
-    <div style="left:637px;top:420px;width:18px;height:202px;display:flex;align-items:center;justify-content:center">
-      <p class="axis rot-90" style="flex:none;width:202px;height:18px">import value (millions of U.S. dollars)</p>
-    </div>
-    <div style="left:648.52px;top:344px;width:648.39px;height:329.122px;overflow:hidden">
-      <img src="assets/imports-line-chart.png" alt="Line chart of U.S. wooden bedroom furniture import value by country, 2010–2025; Vietnam rises to a 2022 peak" style="position:absolute;left:-43.93%;top:-40.12%;width:143.94%;height:140.12%;max-width:none">
-    </div>
-    <p class="axis" style="left:1303px;top:441px;text-transform:uppercase">Vietnam</p>
-    <p class="axis" style="left:1310px;top:565px;text-transform:uppercase">Other</p>
-    <p class="axis" style="left:1313px;top:599px;text-transform:uppercase">Malaysia</p>
-    <p class="axis" style="left:1313px;top:627px;text-transform:uppercase">Indonesia</p>
-    <p class="axis" style="left:1313px;top:655px;text-transform:uppercase">China</p>
-    <p class="axis" style="left:1313px;top:680px;text-transform:uppercase">Canada</p>
-    <p class="axis" style="left:722.04px;top:683.29px">2010</p>
-    <p class="axis" style="left:825.69px;top:685.94px">2013</p>
-    <p class="axis" style="left:936.42px;top:685.94px">2016</p>
-    <p class="axis" style="left:1047.15px;top:685.94px">2019</p>
-    <p class="axis" style="left:1150.8px;top:685.94px">2022</p>
-    <p class="axis" style="left:1268.62px;top:688.6px">2025</p>
-    <p class="axis" style="left:681.29px;top:603.56px">500</p>
-    <p class="axis" style="left:674.21px;top:542.43px">1,000</p>
-    <p class="axis" style="left:674.21px;top:481.31px">1,500</p>
-    <p class="axis" style="left:674.21px;top:420.18px">2,000</p>
+<!-- ================= 03 USE ================= -->
+<section class="chapter" id="use">
+  <div class="chapter-head">
+    <span class="eyebrow">03 · Used</span>
+    <h2>Wear and tear</h2>
+    <p class="dek">What does it mean for furniture to last?</p>
   </div>
-</section>
 
-<!-- ============ Purchase 1 (120:1420) ============ -->
-<section class="frame" id="purchase" data-chapter="purchase">
-  <div class="stage">
-    <div class="grid-bg" style="left:-5px;top:-38px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display display-garamond" style="left:87px;top:168px;margin:0">A Practical Choice</h2>
-    <p class="kicker" style="left:96px;top:253px;width:624px">How do we decide what we buy?</p>
-    <div class="body" style="left:86px;top:325px;width:522px">
-      <p>You’ve moved into a new apartment. Your clothes remain in an assortment of suitcases and cardboard boxes strewn around the perimeter of your bedroom and closet. You’ve gotten most of the big-ticket furniture items crossed off your list, and know that a dresser will help your new bedroom feel more like a home rather than a temporary dwelling.</p>
-      <p>It’s Saturday, and you’re perusing Facebook Marketplace on your phone with a cup of takeout coffee from the deli next door. You type “dresser” into the search bar, and a grid of various wood-brown shapes of varying sizes fills the screen. The figures following the dollar signs range from two digits to four, while the quality of the photos varies from meticulously staged to AI-generated to haphazardly snapped pictures taken in the midst of somebody else’s move.</p>
-      <p>A solid-wood dresser catches your eye. It’s older, with a few scratches along the edges and hardware that looks like it’s been replaced at least once. The price is reasonable, and the sellers promises “well loved but plenty of life left.”  It’s located on the other side of the city, and the listing specifies that you’ll need to bring someone to help carry it down two flights of stairs. You don't have a truck, and the thought of asking a friend to spend their Saturday helping you puts a shame-shaped pit in your stomach.</p>
-      <p>You hit send on the auto-generated “Hi, is this available?” and close the Facebook app. You open your laptop and halfheartedly type “dresser” into Chrome. Within minutes, you find something similar in size and appearance. It’s made from engineered wood, arrives flat-packed, and can be delivered directly to your apartment. There’s no need to borrow a vehicle, arrange a pickup, or coordinate with a stranger. You could order it today and have your clothes put away by next weekend.</p>
+  <div class="scrolly" data-chart="materials">
+    <div class="steps">
+      <div class="step" data-state="plain"><div class="step-body">
+        <p>The dresser has arrived, the instructions have been unfolded, and after an afternoon spent sorting through wooden panels, screws, and an assortment of unfamiliar hardware, it finally stands against your bedroom wall.</p>
+      </div></div>
+      <div class="step" data-state="plain"><div class="step-body">
+        <p>You begin filling the drawers with the clothes that have spent the past few weeks folded in suitcases and cardboard boxes. Sweaters in the bottom drawer, socks and underwear in the top. Before long, the dresser becomes another unremarkable part of your daily routine. You open and close its drawers, set a glass of water on its surface, and occasionally push it a few inches to retrieve something that has fallen behind it.</p>
+        <p>For the most part, you don't think much about how it's made. Its wood-grain finish gives the appearance of solid timber, and from the outside, there's little indication of the materials holding it together.</p>
+      </div></div>
+      <div class="step" data-state="callouts"><div class="step-body">
+        <p>But beneath that finish is a collection of different materials, each with its own properties, strengths, and vulnerabilities. The panels may be made from compressed wood particles, the drawer bottoms from thin fiberboard, and the hardware from metal or plastic. Together, these components determine how the dresser responds to the small stresses of everyday use.</p>
+      </div></div>
+      <div class="step" data-state="callouts"><div class="step-body">
+        <p>Over time, those stresses begin to accumulate. A drawer pulled too forcefully, a glass of water left on the surface, or a screw that gradually loosens can reveal weaknesses that weren't apparent when the dresser was new. Some materials can be sanded, repaired, or refinished, while others are more difficult to restore once damaged.</p>
+        <p class="pull">So what does it actually mean for furniture to last?</p>
+      </div></div>
+      <div class="step" data-state="bar"><div class="step-body">
+        <p>The answer begins with understanding what's inside it. By breaking the dresser down into its individual components, we can begin to see how the materials used in its construction influence not only how it looks and functions, but also how it ages, how easily it can be repaired, and how long it might remain useful.</p>
+      </div></div>
+      <div class="step" data-state="m:Particleboard" id="mat-Particleboard"><div class="step-body matcard">
+        <div class="mhead"><span class="mname"><i class="swatch" style="background:var(--tan)"></i>Particleboard or MDF</span><span class="mpct">63.8%<small>share of dresser mass</small></span></div>
+        <div><h4>Where it appears</h4><p>Panels, drawer components, and structural surfaces.</p></div>
+        <div><h4>What happens with use?</h4><p>Moisture can cause swelling, while repeated assembly and disassembly may weaken screw connections.</p></div>
+      </div></div>
+      <div class="step" data-state="m:Metal" id="mat-Metal"><div class="step-body matcard">
+        <div class="mhead"><span class="mname"><i class="swatch" style="background:var(--metal)"></i>Metal</span><span class="mpct">16.9%<small>share of dresser mass</small></span></div>
+        <div><h4>Where it appears</h4><p>Drawer slides, screws, brackets, and connecting hardware.</p></div>
+        <div><h4>What happens with use?</h4><p>Repeated movement can loosen connections and wear down drawer mechanisms. Moisture may cause rusting and corrosion.</p></div>
+      </div></div>
+      <div class="step" data-state="m:Solid wood" id="mat-Solid wood"><div class="step-body matcard">
+        <div class="mhead"><span class="mname"><i class="swatch" style="background:var(--ochre)"></i>Solid wood</span><span class="mpct">13.1%<small>share of dresser mass</small></span></div>
+        <div><h4>Where it appears</h4><p>Structural supports, drawer components, and framing.</p></div>
+        <div><h4>What happens with use?</h4><p>Can develop scratches, dents, and cracks but has the ability to be sanded, repaired, and refinished.</p></div>
+      </div></div>
+      <div class="step" data-state="m:Plastic" id="mat-Plastic"><div class="step-body matcard">
+        <div class="mhead"><span class="mname"><i class="swatch" style="background:var(--plastic)"></i>Plastic</span><span class="mpct">4.8%<small>share of dresser mass</small></span></div>
+        <div><h4>Where it appears</h4><p>Drawer guides, protective caps, connectors, and small fittings.</p></div>
+        <div><h4>What happens with use?</h4><p>Repeated friction and stress can cause components to wear, crack, or become brittle over time.</p></div>
+      </div></div>
+      <div class="step" data-state="m:Other" id="mat-Other"><div class="step-body matcard">
+        <div class="mhead"><span class="mname"><i class="swatch" style="background:var(--other)"></i>Other materials</span><span class="mpct">1.6%<small>share of dresser mass</small></span></div>
+        <div><h4>Where it appears</h4><p>Adhesives, surface coatings, finishes, and other minor components.</p></div>
+        <div><h4>What happens with use?</h4><p>Finishes may scratch or peel, while adhesives can weaken with moisture, heat, or repeated stress.</p></div>
+      </div></div>
     </div>
-    <img class="cover" src="assets/flatpack-parts.png" alt="" style="left:608px;top:335px;width:871px;height:526px">
-    <img class="cover" src="assets/flatpack-assembly.png" alt="Line drawing of a flat-pack dresser mid-assembly with loose panels, a drawer and instructions" style="left:727px;top:403px;width:722px;height:436px">
-  </div>
-</section>
-
-<!-- ============ Purchase 2 (120:1413) ============ -->
-<section class="frame" data-chapter="purchase">
-  <div class="stage">
-    <div class="grid-bg" style="left:-5px;top:-38px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display display-garamond" style="left:96px;top:153px;margin:0">A Practical Choice</h2>
-    <p class="kicker" style="left:96px;top:253px;width:624px">How do we decide what we buy?</p>
-    <div class="body" style="left:95px;top:341px;width:467px">
-      <p>The choice seems straightforward, until you begin comparing prices. Some secondhand dressers cost more than brand-new ones. Others are listed for the price of dinner and drinks.</p>
-      <p>And price is only part of the equation. A cheaper dresser might require hours of assembly, while a more expensive secondhand piece could last through several more moves. One comes with the convenience of delivery, the other with the uncertainty of arranging transportation. One arrives in pieces, the other has already spent years holding someone else's belongings.</p>
-      <p>So what does a dresser actually cost?</p>
-      <p>The answer depends on more than the number printed beside the dollar sign. Looking at asking prices from secondhand marketplaces alongside those from online retailers reveals just how wide the range of options can be, and how little the price alone tells us about what we're buying.</p>
-    </div>
-    <img class="cover" src="assets/price-chart.png" alt="Dot plot: secondhand marketplace and new online retail dresser asking prices, with medians around $300–$400" style="left:718px;top:341px;width:679px;height:437px">
-  </div>
-</section>
-
-<!-- ============ Use intro (120:1408) ============ -->
-<section class="frame" id="use" data-chapter="use">
-  <div class="stage">
-    <div class="grid-bg" style="left:0;top:-38px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display" style="left:96px;top:165px;margin:0">Daily Use</h2>
-    <p class="kicker-italic" style="left:96px;top:269px;width:624px">What does it mean for furniture to last?</p>
-    <div class="body" style="left:96px;top:354px;width:529px">
-      <p>The dresser has arrived, the instructions have been unfolded, and after an afternoon spent sorting through wooden panels, screws, and an assortment of unfamiliar hardware, it finally stands against your bedroom wall.</p>
-      <p>You begin filling the drawers with the clothes that have spent the past few weeks folded in suitcases and cardboard boxes. Sweaters in the bottom drawer, socks and underwear in the top. Before long, the dresser becomes another unremarkable part of your daily routine. You open and close its drawers, set a glass of water on its surface, and occasionally push it a few inches to retrieve something that has fallen behind it.</p>
-      <p>For the most part, you don't think much about how it's made. Its wood-grain finish gives the appearance of solid timber, and from the outside, there's little indication of the materials holding it together.</p>
-      <p>But beneath that finish is a collection of different materials, each with its own properties, strengths, and vulnerabilities. The panels may be made from compressed wood particles, the drawer bottoms from thin fiberboard, and the hardware from metal or plastic. Together, these components determine how the dresser responds to the small stresses of everyday use.</p>
-      <p>Over time, those stresses begin to accumulate. A drawer pulled too forcefully, a glass of water left on the surface, or a screw that gradually loosens can reveal weaknesses that weren't apparent when the dresser was new. Some materials can be sanded, repaired, or refinished, while others are more difficult to restore once damaged.</p>
-      <p>So what does it actually mean for furniture to last?</p>
-      <p>The answer begins with understanding what's inside it. By breaking the dresser down into its individual components, we can begin to see how the materials used in its construction influence not only how it looks and functions, but also how it ages, how easily it can be repaired, and how long it might remain useful.</p>
-    </div>
-    <img class="cover" src="assets/dresser-exploded.png" alt="Exploded line drawing of a dresser showing panels, drawers and hardware" style="left:855.74px;top:247.52px;width:492.645px;height:484.324px">
-  </div>
-</section>
-
-<!-- ============ Use: materials explorer (120:405 / 451 / 543 / 533 / 624) ============ -->
-<section class="frame" data-chapter="use" aria-label="Explore the materials inside the dresser">
-  <div class="stage" id="materials">
-    <div class="grid-bg" style="left:-7px;top:-37px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display" style="left:96px;top:165px;margin:0">Daily Use</h2>
-    <p class="kicker-italic" style="left:96px;top:269px;width:624px">What does it mean for furniture to last?</p>
-
-    <img class="cover" src="assets/dresser-exploded.png" alt="Exploded line drawing of a dresser with material callouts" style="left:751.74px;top:220.52px;width:492.645px;height:484.324px">
-
-    <!-- leader lines -->
-    <img src="assets/leader-top.svg" alt="" style="left:980.16px;top:185.73px;width:4.701px;height:45.134px">
-    <img src="assets/leader-dot-top.svg" alt="" style="left:980.16px;top:226.16px;width:4.701px;height:4.701px">
-    <div style="left:739.02px;top:448.72px;width:118.958px;height:25.328px;display:flex;align-items:center;justify-content:center">
-      <div style="position:relative;flex:none;width:9.05px;height:118.844px;transform:rotate(-82.09deg)">
-        <img src="assets/leader-plastic.svg" alt="" style="position:absolute;top:0;bottom:0;left:-5.51%;right:-5.51%;width:111.02%;height:100%">
+    <div class="stage"><div class="card">
+      <h3>Nearly two-thirds of a typical dresser is particleboard</h3>
+      <p class="sub" id="mat-sub">An exploded view of a six-drawer dresser.</p>
+      <div class="chart mat-figure" id="materials"></div>
+      <div id="mat-legend" class="fade" style="opacity:0">
+        <div class="mat-bar" id="mat-bar" role="group" aria-label="Materials by share of dresser mass"></div>
+        <div class="mat-labels" id="mat-labels"></div>
       </div>
-    </div>
-    <img src="assets/leader-dot-plastic.svg" alt="" style="left:855px;top:472px;width:4.701px;height:4.701px">
-    <img src="assets/leader-metal.svg" alt="" style="left:802.08px;top:637.07px;width:67.246px;height:72.742px">
-    <div style="left:1203px;top:282.34px;width:41.333px;height:26.845px;display:flex;align-items:center;justify-content:center">
-      <img src="assets/leader-solidwood.svg" alt="" style="flex:none;width:4.701px;height:45.134px;transform:rotate(59.68deg)">
-    </div>
-    <div style="left:1249.1px;top:443.41px;width:45.134px;height:4.701px;display:flex;align-items:center;justify-content:center">
-      <img src="assets/leader-other.svg" alt="" style="flex:none;width:4.701px;height:45.134px;transform:rotate(90deg)">
-    </div>
+      <p class="note">Source: CIRCOMOD, 3_MC_Furniture, based on Ikeda (2023). Percentages rounded. Other includes layered wood, paper, paint, adhesives and remaining minor materials.</p>
+    </div></div>
+  </div>
+</section>
 
-    <!-- clickable callout labels -->
-    <button class="mat-label chart-label-md" data-mat="particleboard" style="left:980px;top:165px">Particleboard or MDF</button>
-    <button class="mat-label chart-label-md" data-mat="solidwood" style="left:1251.44px;top:269px">Solid wood</button>
-    <button class="mat-label chart-label-md" data-mat="plastic" style="left:695px;top:439px">Plastic</button>
-    <button class="mat-label chart-label-md" data-mat="other" style="left:1301px;top:438px">Other material</button>
-    <button class="mat-label chart-label-md" data-mat="metal" style="left:763px;top:705px">Metal</button>
+<!-- ================= 04 MOVE ================= -->
+<section class="chapter" id="move">
+  <div class="chapter-head">
+    <span class="eyebrow">04 · Moved</span>
+    <h2>Heavy lifting</h2>
+    <p class="dek">Will it survive a move?</p>
+  </div>
 
-    <!-- composition bar -->
-    <img src="assets/materials-bar.png" alt="Stacked bar of dresser mass by material" style="left:695px;top:802px;width:671px;height:40px;object-fit:cover;transform:scaleY(-1)">
-    <div id="bar-hits" style="left:695px;top:802px;width:671px;height:40px;display:flex"></div>
-    <p class="chart-label" style="left:826px;top:851px">Particleboard 63.75%</p>
-    <p class="chart-label" style="left:1142px;top:848px">Metal 16.85%</p>
-    <p class="chart-label" style="left:1233px;top:879px">Solid wood 13.05%</p>
-    <p class="chart-label" style="left:1305px;top:768px">Plastic 4.8%</p>
-    <p class="chart-label" style="left:1359px;top:847px">Other 1.55%</p>
-    <p class="source" style="left:896px;top:951px;width:448px">Source: CIRCOMOD, 3_MC_Furniture, based on Ikeda (2023). Percentages rounded. Other includes layered wood, paper, paint, adhesives and remaining minor materials.</p>
+  <div class="scrolly" data-chart="art">
+    <div class="steps">
+      <div class="step"><div class="step-body">
+        <p>A year or two has passed since you first assembled your dresser. It's served its purpose well enough, holding your clothes and collecting an assortment of books, receipts, and half-empty water glasses on its surface. The drawers don't slide quite as smoothly as they once did, and a few scratches have appeared along the edges, but otherwise, it's become a familiar fixture in your bedroom.</p>
+        <p class="pull">Then your lease is up, and you've decided to move.</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <p>Once again, your belongings find their way into cardboard boxes, and the furniture that made your apartment feel like a home becomes a collection of heavy, awkward objects that need to be carried down stairs, loaded into a vehicle, and transported somewhere new.</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <p>The dresser presents a particular challenge. It's too heavy to move comfortably on your own, but light enough that you consider trying. You remove the drawers to make it easier to carry, and wonder whether it would be simpler to take the whole thing apart. After all, it arrived in pieces. Surely it can be disassembled again?</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <p>But furniture doesn't always come apart as easily as it goes together. Screws that have been tightened into particleboard may not hold as securely when removed and reinserted. Corners can loosen, panels can crack, and joints that held up perfectly well while standing still may struggle under the pressure of being lifted, tilted, and carried through narrow doorways.</p>
+      </div></div>
+    </div>
+    <div class="stage"><div class="art"><img src="assets/moving.webp" alt="Illustration of a scuffed dresser between stacked moving boxes and a roll of tape" loading="lazy" width="2800" height="1371"></div></div>
+  </div>
 
-    <!-- detail card -->
-    <article class="mat-card" style="left:111px;top:391px" aria-live="polite">
-      <h3>Explore the materials inside the dresser</h3>
-      <div class="row">
-        <p class="name" id="mat-name"></p>
-        <p class="pct"><span id="mat-pct"></span><small>share of dresser mass</small></p>
+  <div class="scrolly" data-chart="rings">
+    <div class="steps">
+      <div class="step" data-state="y1"><div class="step-body">
+        <p>For renters, this isn't necessarily a one-time concern. Moving is a recurring part of life, whether prompted by a new job, a change in rent, or the end of a lease. Renters remain considerably more likely to move than homeowners.</p>
+      </div></div>
+      <div class="step" data-state="y5"><div class="step-body">
+        <p class="pull">What happens when the furniture we buy has to move as often as we do?</p>
+        <p>A dresser might be perfectly capable of holding clothes for years, but its ability to survive repeated moves is another question entirely. The same materials and construction methods that make furniture inexpensive and convenient to assemble can also make it more vulnerable to the stresses of transportation.</p>
+      </div></div>
+      <div class="step" data-state="y5"><div class="step-body">
+        <p>And when the cost and effort of moving a dresser begin to outweigh what you paid for it, leaving it behind can start to feel like the more practical choice.</p>
+      </div></div>
+    </div>
+    <div class="stage"><div class="card">
+      <h3 id="ring-title">In a single year, about 1 in 6 renters moves</h3>
+      <p class="sub" id="ring-sub">Share who moved in the past year, 2023. Hover a slice for each year.</p>
+      <div class="chart" id="rings"></div>
+      <div class="ring-key" id="ring-key"></div>
+      <p class="note">Five-year estimate applies the 2023 one-year rates (renters 16.2%, homeowners 4.1%) to each of five years and assumes each year is independent. Because some households move repeatedly, actual five-year shares are likely somewhat lower. Source: U.S. Census Bureau, Current Population Survey, ASEC, Table A-4 (geographic mobility by tenure), 2023.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= 05 DISPOSAL ================= -->
+<section class="chapter" id="disposal">
+  <div class="chapter-head">
+    <span class="eyebrow">05 · Discarded</span>
+    <h2>Out on the curb</h2>
+    <p class="dek">Where does it end up?</p>
+  </div>
+
+  <div class="scrolly" data-chart="waffle">
+    <div class="steps" id="waffle-steps">
+      <div class="step" data-state="1980"><div class="step-body">
+        <span class="eyebrow">1980</span>
+        <p>In 1980, Americans threw out 4.8 million tons of furniture and furnishings, more than twice as much as in 1960.</p>
+        <p>Almost all of it, 98%, went straight to landfill.</p>
+      </div></div>
+      <div class="step" data-state="1990"><div class="step-body">
+        <span class="eyebrow">1990</span>
+        <p>By 1990, furniture waste had grown to 6.8 million tons a year.</p>
+        <p>Burning for energy took a bigger share: about one ton in six was burned instead of buried.</p>
+      </div></div>
+      <div class="step" data-state="2000"><div class="step-body">
+        <span class="eyebrow">2000</span>
+        <p>By 2000, the total reached 8.1 million tons, about 70% more than in 1980.</p>
+        <p>Roughly four of every five tons still ended up in a landfill.</p>
+      </div></div>
+      <div class="step" data-state="2005"><div class="step-body">
+        <span class="eyebrow">2005</span>
+        <p>By 2005, Americans were throwing out 9.3 million tons a year, nearly double the 1980 total.</p>
+        <p>The share sent to landfill barely changed: 82%.</p>
+      </div></div>
+      <div class="step" data-state="2010"><div class="step-body">
+        <span class="eyebrow">2010</span>
+        <p>By 2010, the total had passed 10 million tons.</p>
+        <p>Recycling appears in the data for the first time: 10,000 tons, less than 0.1% of the total.</p>
+      </div></div>
+      <div class="step" data-state="2018"><div class="step-body">
+        <span class="eyebrow">2018</span>
+        <p>By 2018, Americans threw out 12.1 million tons of furniture and furnishings, more than two and a half times as much as in 1980.</p>
+        <p>Four of every five tons went to landfill, and nearly all the rest was burned. Less than 1% was recycled.</p>
+      </div></div>
+    </div>
+    <div class="stage"><div class="card">
+      <h3>Furniture waste has more than doubled since 1980, and most still goes to landfill</h3>
+      <div class="stepper" id="stepper" role="group" aria-label="Choose a year"><span class="track-fill" id="track-fill"></span></div>
+      <div>
+        <div class="total" id="total">4.8 million tons</div>
+        <div class="total-ctx" id="total-ctx">2.2× the 1960 total of 2.15 million tons</div>
       </div>
-      <dl>
-        <dt>Where it appears</dt><dd id="mat-where"></dd>
-        <dt>What happens with use?</dt><dd id="mat-use"></dd>
-      </dl>
+      <div class="waffle-wrap">
+        <div class="chart" id="waffle"></div>
+        <div class="wlegend" id="wlegend"></div>
+      </div>
+      <p class="note">Each square is 100,000 tons. Source: U.S. EPA, Advancing Sustainable Materials Management: Facts and Figures 2018 (data from the Department of Commerce, International Sleep Products Association and Mattress Recycling Council).</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="chapter closing" id="closing">
+  <div class="chapter-head">
+    <span class="eyebrow">Epilogue</span>
+    <h2>Good for now</h2>
+    <p class="dek">What does a dresser really cost?</p>
+  </div>
+  <div class="closing-body">
+    <p>Moving day arrives, and the dresser is still standing against your bedroom wall. You've managed to pack nearly everything else, but you haven't quite decided what to do with it.</p>
+    <p>One of the drawers no longer closes properly, and a corner was damaged during your last move. It still holds your clothes, but the thought of carrying it down another flight of stairs, loading it into a truck, and finding space for it in your new apartment feels like more trouble than it's worth.</p>
+    <p>You consider selling it, but wonder whether anyone would be willing to pay for something they'll have to transport themselves. You could list it for free, leave it on the curb, or try donating it. Each option comes with its own set of complications, and with your lease ending tomorrow, time is running out.</p>
+    <p>Eventually, the decision becomes less about whether the dresser is still useful and more about whether it's worth the effort to keep.</p>
+    <p>It's a decision made in countless households, as furniture is replaced, damaged, outgrown, or simply left behind. Some pieces find their way into new homes through resale or donation. Others are repaired, repurposed, or passed along to friends and family. But many eventually enter the municipal waste stream, where their journey becomes part of a much larger environmental problem.</p>
+    <p class="pull">What happens when millions of individual decisions become millions of tons of discarded furniture?</p>
+    <p>In 2018, the United States generated <span class="stat">more than 12 million tons</span> of furniture and furnishings waste, according to estimates from the Environmental Protection Agency. That figure represents everything from sofas and mattresses to tables, chairs, and dressers, each with its own history of production, purchase, and use.</p>
+    <p>The dresser that once seemed like such a practical purchase is now part of a much bigger story. Its journey began with raw materials and manufacturing, continued through shipping, assembly, and everyday use, and ends with another decision about what happens next.</p>
+    <p class="last">The price of a dresser tells us what it costs to buy. It says almost nothing about what it takes to make, to keep, to move, or to throw away. &ldquo;Good for now&rdquo; is a fair way to judge a dresser. But someone always pays for what comes after now, and more often than not, it&rsquo;s the landfill.</p>
+    <p class="coda">What happens next is still up to us.</p>
+  </div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section class="chapter resources" id="resources">
+  <div class="chapter-head">
+    <span class="eyebrow">Field guide</span>
+    <h2>Making it last</h2>
+    <p class="dek">How can you buy, keep, and let go of a dresser more mindfully?</p>
+  </div>
+  <p class="res-intro">No single purchase fixes a system this big. But every dresser passes through a few moments where a small choice can keep it out of the landfill a little longer: when you buy it, when it starts to wear, and when it&rsquo;s time to move on.</p>
+  <div class="res-grid">
+    <article class="res-card buy">
+      <span class="num">01 · Buying</span>
+      <h3>Before you buy</h3>
+      <p class="lede">Choose something you can see yourself keeping through more than one move.</p>
+      <ul>
+        <li><b>Look secondhand first.</b> Marketplace listings, thrift stores and reuse centers often have solid-wood pieces for less than a new flat-pack dresser.</li>
+        <li><b>Check what it&rsquo;s made of.</b> Look at the back panel, drawer bottoms and any unfinished edge. Wood grain that wraps around an edge suggests solid wood; compressed chips under a thin veneer or laminate mean particleboard.</li>
+        <li><b>Open every drawer.</b> Pull each one all the way out. Look for interlocking or dowelled joints rather than staples, slides that run smoothly, and a frame that doesn&rsquo;t rock.</li>
+        <li><b>Think about the next move.</b> Can two people carry it? Is it built to come apart and go back together? If you buy new, keep the hardware and instructions.</li>
+        <li><b>If you buy new, ask questions.</b> Look for FSC-certified wood, replaceable parts and a real warranty.</li>
+        <li><b>Plan to anchor it.</b> Dressers can tip over, especially with drawers open. Most come with a wall strap; use it.</li>
+      </ul>
+      <div class="res-links">
+        <h4>Where to look</h4>
+        <a href="https://www.habitat.org/restores" target="_blank" rel="noopener"><strong>Habitat for Humanity ReStores ↗</strong><span>Donated furniture and building materials, resold locally</span></a>
+        <a href="https://fsc.org/en" target="_blank" rel="noopener"><strong>Forest Stewardship Council ↗</strong><span>What the FSC label on wood products means</span></a>
+        <a href="https://sustainablefurnishings.org/" target="_blank" rel="noopener"><strong>Sustainable Furnishings Council ↗</strong><span>Guidance on choosing furniture with a lower footprint</span></a>
+        <a href="https://www.anchorit.gov/" target="_blank" rel="noopener"><strong>Anchor It! (U.S. CPSC) ↗</strong><span>How to secure a dresser against tip-overs</span></a>
+      </div>
+    </article>
+    <article class="res-card repair">
+      <span class="num">02 · Repairing</span>
+      <h3>Keep it going</h3>
+      <p class="lede">Most of what goes wrong with a dresser is fixable with glue, a screwdriver and an afternoon.</p>
+      <ul>
+        <li><b>Stripped screw holes.</b> Fill the hole with wood glue and a few toothpicks or a dowel, let it dry, trim it flush and drive the screw again.</li>
+        <li><b>Sticky drawers.</b> Rub paraffin, beeswax or a dry bar of soap on wooden runners. Metal slides can be cleaned, tightened or replaced; measure the length and how they mount first.</li>
+        <li><b>A wobbly frame.</b> Retighten every screw and cam lock. Re-glue loose joints and clamp them overnight, or add small corner brackets inside.</li>
+        <li><b>Chips and scratches.</b> Wax filler sticks and furniture touch-up markers hide most surface damage. Peeling edge banding can often be ironed or glued back down.</li>
+        <li><b>Moving day.</b> Take the drawers out and carry them separately, wrap the corners, and keep the dresser upright. Only take it apart if it was designed to come apart.</li>
+      </ul>
+      <div class="res-links">
+        <h4>Where to get help</h4>
+        <a href="https://www.repaircafe.org/en/" target="_blank" rel="noopener"><strong>Repair Café ↗</strong><span>Free community repair events, with volunteers who fix furniture</span></a>
+        <a href="https://www.anchorit.gov/how-to-anchor/" target="_blank" rel="noopener"><strong>How to anchor furniture ↗</strong><span>Step-by-step instructions from the U.S. CPSC</span></a>
+      </div>
+    </article>
+    <article class="res-card letgo">
+      <span class="num">03 · Letting go</span>
+      <h3>When it&rsquo;s time</h3>
+      <p class="lede">The curb should be the last stop, not the first. Start early; good options take a few days.</p>
+      <ul>
+        <li><b>Give it away or sell it early.</b> List it a week or two before you move, with photos and measurements. Free listings in local gifting groups often go within a day.</li>
+        <li><b>Donate it.</b> Reuse centers and thrift stores take furniture in good condition, and some will pick it up. Call ahead, since many turn away damaged pieces.</li>
+        <li><b>Pass it on whole.</b> Tape the spare screws, cam locks and instructions inside a drawer so the next owner can move it too.</li>
+        <li><b>If it can&rsquo;t be saved.</b> Check your city&rsquo;s bulky-item pickup or drop-off rules, and pull off the metal slides and handles for scrap-metal recycling.</li>
+      </ul>
+      <div class="res-links">
+        <h4>Where to take it</h4>
+        <a href="https://buynothingproject.org/" target="_blank" rel="noopener"><strong>Buy Nothing Project ↗</strong><span>Local groups for giving and receiving things for free</span></a>
+        <a href="https://www.freecycle.org/" target="_blank" rel="noopener"><strong>Freecycle ↗</strong><span>Free reuse listings in your town</span></a>
+        <a href="https://www.habitat.org/restores" target="_blank" rel="noopener"><strong>Habitat for Humanity ReStores ↗</strong><span>Donation drop-off and, in some areas, pickup</span></a>
+        <a href="https://earth911.com/" target="_blank" rel="noopener"><strong>Earth911 ↗</strong><span>Recycling guides and local drop-off options</span></a>
+        <a href="https://www.epa.gov/recycle" target="_blank" rel="noopener"><strong>U.S. EPA: Reduce, Reuse, Recycle ↗</strong><span>Why reuse matters, and how to cut waste at home</span></a>
+      </div>
     </article>
   </div>
 </section>
 
-<!-- ============ Move (120:636) ============ -->
-<section class="frame" id="move" data-chapter="move">
-  <div class="stage">
-    <div class="grid-bg" style="left:0;top:-36px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display" style="left:72px;top:167px;width:656px;margin:0">Will it survive a move?</h2>
-    <div class="body" style="left:96px;top:301px;width:515px">
-      <p>A year or two has passed since you first assembled your dresser. It's served its purpose well enough, holding your clothes and collecting an assortment of books, receipts, and half-empty water glasses on its surface. The drawers don't slide quite as smoothly as they once did, and a few scratches have appeared along the edges, but otherwise, it's become a familiar fixture in your bedroom.</p>
-      <p>Then your lease is up, and you've decided to move.</p>
-      <p>Once again, your belongings find their way into cardboard boxes, and the furniture that made your apartment feel like a home becomes a collection of heavy, awkward objects that need to be carried down stairs, loaded into a vehicle, and transported somewhere new.</p>
-      <p>The dresser presents a particular challenge. It's too heavy to move comfortably on your own, but light enough that you consider trying. You remove the drawers to make it easier to carry, and wonder whether it would be simpler to take the whole thing apart. After all, it arrived in pieces. Surely it can be disassembled again?</p>
-      <p>But furniture doesn't always come apart as easily as it goes together. Screws that have been tightened into particleboard may not hold as securely when removed and reinserted. Corners can loosen, panels can crack, and joints that held up perfectly well while standing still may struggle under the pressure of being lifted, tilted, and carried through narrow doorways.<br>For renters, this isn't necessarily a one-time concern. Moving is a recurring part of life, whether prompted by a new job, a change in rent, or the end of a lease. And while Americans are moving less frequently than they once did, renters remain considerably more likely to move than homeowners.</p>
-      <p>What happens when the furniture we buy has to move as often as we do?<br>A dresser might be perfectly capable of holding clothes for years, but its ability to survive repeated moves is another question entirely. The same materials and construction methods that make furniture inexpensive and convenient to assemble can also make it more vulnerable to the stresses of transportation.</p>
-      <p>And when the cost and effort of moving a dresser begin to outweigh what you paid for it, leaving it behind can start to feel like the more practical choice.</p>
-    </div>
-    <img class="cover" src="assets/moving-boxes.png" alt="Line drawing of a scuffed dresser among moving boxes" style="left:822px;top:703px;width:623px;height:305px">
-    <div style="left:757px;top:226px;width:639.47px;height:427.005px;background:#fff;border:1px solid var(--brand)"></div>
-    <p style="left:783.95px;top:253.98px;width:400.058px;font:400 16px/normal var(--font-chart)">Americans are moving less, but renters remain nearly four times as likely to move as homeowners.</p>
-    <img class="cover" src="assets/movers-chart.png" alt="Line chart, 2000–2023: share of renters who moved fell to 16.2%; homeowners to 4.1%" style="left:817.11px;top:329.64px;width:559.448px;height:279.942px">
-    <p class="chart-label" style="left:1276.25px;top:486.14px">Renters 16.2%</p>
-    <p class="chart-label" style="left:1254.48px;top:580.46px">Homeowners 4.1%</p>
-    <div style="left:783.95px;top:342.08px;width:23.838px;height:239.413px;display:flex;align-items:center;justify-content:center">
-      <p class="rot-90" style="flex:none;width:239.413px;height:23.838px;font:400 14px/normal var(--font-chart)">Share who moved in the past year</p>
-    </div>
-    <p class="chart-label" style="left:807.78px;top:618.8px">2000</p>
-    <p class="chart-label" style="left:911.43px;top:618.8px">2005</p>
-    <p class="chart-label" style="left:1015.07px;top:618.8px">2010</p>
-    <p class="chart-label" style="left:1118.71px;top:618.8px">2015</p>
-    <p class="chart-label" style="left:1222.35px;top:618.8px">2020</p>
+<!-- ================= SOURCES ================= -->
+<section class="chapter sources" id="sources">
+  <div class="chapter-head" style="padding-block:0 2vh">
+    <span class="eyebrow">Data</span>
+    <h2>Sources</h2>
   </div>
+  <ol>
+    <li>U.S. Census Bureau trade data. U.S. imports of wooden bedroom furniture (HS 940350) by country, 2010–2025.</li>
+    <li>Facebook Marketplace listings and online retailers (IKEA, Article, Quince, Amazon, Bob's and others). Asking prices for 40 dressers, November 2026.</li>
+    <li>CIRCOMOD, 3_MC_Furniture material composition, based on Ikeda (2023).</li>
+    <li>U.S. Census Bureau, Current Population Survey, Annual Social and Economic Supplement, Table A-4: geographic mobility by tenure, 2023.</li>
+    <li>U.S. EPA, Advancing Sustainable Materials Management: Facts and Figures 2018. Furniture and furnishings in municipal solid waste, 1960–2018.</li>
+  </ol>
+  <p class="colophon">Good for Now. Illustrations and charts by the author.</p>
 </section>
-
-<!-- ============ Disposal (120:668 … 120:1248) ============ -->
-<section class="frame" id="disposal" data-chapter="disposal">
-  <div class="stage" id="disposal-stage">
-    <div class="grid-bg" style="left:4px;top:-38px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display display-garamond" style="left:96px;top:150px;width:638px;margin:0">Where could it end up?</h2>
-    <p class="kicker kicker-lg" style="left:96px;top:265px;width:611px">When furniture no longer fits our lives, it enters a bigger system.</p>
-    <div class="body" style="left:96px;top:389px;width:536px">
-      <p>Moving day arrives, and the dresser is still standing against your bedroom wall. You've managed to pack nearly everything else, but you haven't quite decided what to do with it.</p>
-      <p>One of the drawers no longer closes properly, and a corner was damaged during your last move. It still holds your clothes, but the thought of carrying it down another flight of stairs, loading it into a truck, and finding space for it in your new apartment feels like more trouble than it's worth.</p>
-      <p>You consider selling it, but wonder whether anyone would be willing to pay for something they'll have to transport themselves. You could list it for free, leave it on the curb, or try donating it. Each option comes with its own set of complications, and with your lease ending tomorrow, time is running out.<br>Eventually, the decision becomes less about whether the dresser is still useful and more about whether it's worth the effort to keep.</p>
-      <p>It's a decision made in countless households, as furniture is replaced, damaged, outgrown, or simply left behind. Some pieces find their way into new homes through resale or donation. Others are repaired, repurposed, or passed along to friends and family. But many eventually enter the municipal waste stream, where their journey becomes part of a much larger environmental problem.<br>What happens when millions of individual decisions become millions of tons of discarded furniture?</p>
-      <p>In 2018, the United States generated more than 12 million tons of furniture and furnishings waste, according to estimates from the Environmental Protection Agency. That figure represents everything from sofas and mattresses to tables, chairs, and dressers, each with its own history of production, purchase, and use.</p>
-      <p>The dresser that once seemed like such a practical purchase is now part of a much bigger story. Its journey began with raw materials and manufacturing, continued through shipping, assembly, and everyday use, and ends with another decision about what happens next.<br>And perhaps that's what makes the question of how we furnish our homes more complicated than it first appears. The price of a dresser tells us what it costs to buy, but very little about what it takes to make, maintain, move, or eventually get rid of it.</p>
-    </div>
-
-    <h3 class="waffle-title" id="waffle-title" style="left:865px;top:262px;margin:0">Furniture and furnishings generated in the U.S. municipal solid waste stream<br>1980 -2018</h3>
-    <p class="tons" id="tons" style="left:865px;top:411px" aria-live="polite"></p>
-    <div id="waffle" role="img" style="left:0;top:0;width:1440px;height:1024px;pointer-events:none"></div>
-
-    <div class="timeline-axis"></div>
-    <div class="timeline-cap" style="top:591px"></div>
-    <div class="timeline-cap" style="top:897px"></div>
-    <div role="group" aria-label="Select a year" id="years"></div>
-
-    <div class="key-cell" style="left:1214px;top:943px"></div>
-    <p style="left:1242px;top:943px;font:400 16px/normal var(--font-chart)">&nbsp;= 100,000 tons</p>
-  </div>
-</section>
-
-<!-- ============ Resources (no Figma frame yet; styled to match the other chapters) ============ -->
-<section class="frame" id="resources" data-chapter="resources">
-  <div class="stage">
-    <div class="grid-bg" style="left:0;top:-38px"><img src="assets/grid-bg.png" alt=""></div>
-    <h2 class="display" style="left:96px;top:165px;margin:0">Resources</h2>
-    <p class="kicker" style="left:96px;top:269px;width:800px">The data behind the story</p>
-    <ol class="sources" style="left:96px;top:354px;width:760px">
-      <!-- TODO: Construction — add the source for U.S. wooden bedroom furniture import values, 2010–2025. -->
-      <li>
-        <p class="sources-chapter">Purchase</p>
-        <p>Dresser asking prices collected from secondhand marketplace listings and new online retail listings.</p>
-      </li>
-      <li>
-        <p class="sources-chapter">Daily Use</p>
-        <p>CIRCOMOD, <em>3_MC_Furniture</em>, based on Ikeda (2023). Material composition of a dresser by share of mass; percentages rounded.</p>
-      </li>
-      <!-- TODO: Move — add the source for the share of renters and homeowners who moved in the past year, 2000–2023. -->
-      <li>
-        <p class="sources-chapter">Disposal</p>
-        <p>U.S. Environmental Protection Agency estimates of furniture and furnishings generated in the municipal solid waste stream, 1980–2018.</p>
-      </li>
-    </ol>
-    <a class="cta" href="#landing" style="left:96px;top:820px">Back to the start</a>
-  </div>
-</section>
-
 </main>
 
-<script src="app.js"></script>
-</body>
+<script>document.documentElement.classList.add("js", "gated");</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+"use strict";
+gsap.registerPlugin(ScrollTrigger);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T = ms => RM ? 0 : ms;
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmtUSD = v => "$" + Math.round(v).toLocaleString("en-US");
+const fmtM = v => "$" + Math.round(v).toLocaleString("en-US") + "M";
+
+/* ================= DATA ================= */
+const IMPORTS = [{"year":2010,"Canada":132.2,"China":692.1,"Indonesia":226.3,"Malaysia":293.7,"Other":485.7,"Vietnam":930.1},{"year":2011,"Canada":118.7,"China":542.3,"Indonesia":206.3,"Malaysia":292.1,"Other":593.8,"Vietnam":903.1},{"year":2012,"Canada":114.1,"China":518.2,"Indonesia":210.8,"Malaysia":338.5,"Other":530.5,"Vietnam":1107.2},{"year":2013,"Canada":117.3,"China":457.6,"Indonesia":212.4,"Malaysia":317.2,"Other":591.8,"Vietnam":1222.4},{"year":2014,"Canada":136.0,"China":414.3,"Indonesia":200.9,"Malaysia":347.8,"Other":660.3,"Vietnam":1318.9},{"year":2015,"Canada":151.3,"China":413.5,"Indonesia":199.2,"Malaysia":392.8,"Other":668.9,"Vietnam":1513.3},{"year":2016,"Canada":167.9,"China":406.4,"Indonesia":177.9,"Malaysia":370.4,"Other":651.3,"Vietnam":1507.8},{"year":2017,"Canada":163.3,"China":439.3,"Indonesia":183.6,"Malaysia":419.9,"Other":677.1,"Vietnam":1667.3},{"year":2018,"Canada":181.5,"China":419.2,"Indonesia":181.5,"Malaysia":449.8,"Other":714.4,"Vietnam":1688.6},{"year":2019,"Canada":172.4,"China":240.6,"Indonesia":176.1,"Malaysia":484.9,"Other":719.0,"Vietnam":1830.2},{"year":2020,"Canada":174.4,"China":260.4,"Indonesia":181.9,"Malaysia":501.2,"Other":731.9,"Vietnam":1852.8},{"year":2021,"Canada":217.9,"China":186.9,"Indonesia":231.2,"Malaysia":499.9,"Other":1062.6,"Vietnam":2038.2},{"year":2022,"Canada":196.2,"China":184.9,"Indonesia":286.8,"Malaysia":567.7,"Other":1198.2,"Vietnam":2379.4},{"year":2023,"Canada":128.6,"China":138.2,"Indonesia":164.3,"Malaysia":399.5,"Other":827.7,"Vietnam":1657.7},{"year":2024,"Canada":106.3,"China":151.1,"Indonesia":169.3,"Malaysia":413.8,"Other":757.7,"Vietnam":1928.2},{"year":2025,"Canada":70.3,"China":85.3,"Indonesia":174.3,"Malaysia":375.8,"Other":793.9,"Vietnam":1835.7}];
+const COUNTRIES = ["Canada", "China", "Indonesia", "Malaysia", "Other", "Vietnam"];
+// one story colour (Vietnam), one comparison (China), warm greys for the rest
+const CCOL = { Canada: "--n4", China: "--ochre", Indonesia: "--n2", Malaysia: "--n1", Other: "--n3", Vietnam: "--ember" };
+const ccol = k => css(CCOL[k]);
+const total = r => COUNTRIES.reduce((s, k) => s + r[k], 0);
+
+const MARKET = [["Vintage MCM 5-drawer",140,"Solid wood"],["IKEA 4-drawer glass top",50,"Particleboard"],["Bedroom dresser",75,"Particleboard"],["Vintage wooden 4-drawer",120,"Solid wood"],["Bassett MCM highboy",350,"Solid wood"],["Danish teak 7-drawer tall",499,"Solid wood"],["Bird’s-eye maple MCM",300,"Solid wood"],["Ethan Allen maple & birch",380,"Solid wood"],["Bassett MCM highboy (second)",550,"Solid wood"],["Antique solid wood chest",250,"Solid wood"],["Refinished Hundevad Danish teak",1450,"Solid wood"],["Antique cherry & maple 4-drawer",495,"Solid wood"],["MCM lowboy 9-drawer",380,"Solid wood"],["Vintage MCM brass hardware",450,"Solid wood"],["Solid wood dresser, negotiable",750,"Solid wood"],["Brown IKEA dresser",100,"Particleboard"],["IKEA 3-drawer",50,"Particleboard"],["Likimio farmhouse 6-drawer",200,"Particleboard"],["63-inch 9-drawer oak dresser",300,"Particleboard"],["Solitude Espresso 5-drawer",320,"Particleboard"]];
+const ONLINE = [["IKEA 4-drawer glass top",199.99,"Particleboard"],["Brown IKEA dresser",224,"Particleboard"],["IKEA 3-drawer",130,"Particleboard"],["Likimio farmhouse 6-drawer",265,"Particleboard"],["63-inch 9-drawer oak dresser",270,"Particleboard"],["Solitude Espresso 5-drawer",399,"Particleboard"],["Leif 6-Drawer Double Dresser",1199,"Solid wood"],["Quince Solid Wood Frame 6-Drawer",1700,"Solid wood"],["Leif 4-Drawer Chest",799,"Solid wood"],["31.4\" W 3-Drawer Dresser",149.99,"Particleboard"],["Texas 6 Drawer Dresser",499,"Particleboard"],["Jerred 6 Drawer 51\" W",285,"Particleboard"],["Linon Pierce 48\" 6 Drawer",299,"Particleboard + solid wood"],["RÅDMANSÖ",350,"Particleboard"],["Emerson Dresser",2399,"Solid wood"],["Danbury Dresser",1999,"Solid wood"],["Cayman 6-Drawer Dresser",1599,"Solid wood"],["Shaker 6-Drawer Dresser",549,"Solid wood"],["6 Drawers Fluted Chest",299,"Particleboard"],["Keane 42\" Solid Driftwood 5-Drawer Tall",1599,"Solid wood"]];
+const toRows = (arr, src) => arr.map(([name, price, material]) => ({ name, price, material, src, solid: material === "Solid wood" }));
+
+const MATERIALS = [
+  { key: "Particleboard", label: "Particleboard", pct: 63.75, col: "--tan" },
+  { key: "Metal", label: "Metal", pct: 16.85, col: "--metal" },
+  { key: "Solid wood", label: "Solid wood", pct: 13.05, col: "--ochre" },
+  { key: "Plastic", label: "Plastic", pct: 4.8, col: "--plastic" },
+  { key: "Other", label: "Other", pct: 1.55, col: "--other" },
+];
+
+const MOVE = { Renters: [16.2, 13.6, 11.4, 9.5, 8.0], Homeowners: [4.1, 3.9, 3.8, 3.6, 3.5] };
+
+// thousands of U.S. tons
+const WASTE = {
+  1980: { G: 4760, L: 4670, C: 90, R: 0, ctx: "2.2× the 1960 total of 2.15 million tons" },
+  1990: { G: 6790, L: 5640, C: 1150, R: 0, ctx: "1.4× the 1980 total of 4.76 million tons" },
+  2000: { G: 8120, L: 6550, C: 1570, R: 0, ctx: "1.7× the 1980 total of 4.76 million tons" },
+  2005: { G: 9340, L: 7640, C: 1700, R: 0, ctx: "Nearly 2× the 1980 total of 4.76 million tons" },
+  2010: { G: 10820, L: 8900, C: 1910, R: 10, ctx: "2.3× the 1980 total of 4.76 million tons" },
+  2018: { G: 12080, L: 9680, C: 2360, R: 40, ctx: "2.5× the 1980 total of 4.76 million tons" },
+};
+const YEARS = Object.keys(WASTE);
+
+/* ================= TOOLTIP ================= */
+const tip = document.getElementById("tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.classList.add("on");
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { tip.classList.remove("on"); }
+
+/* ================= CHART 1: STREAMGRAPH (vertical) ================= */
+const stream = (() => {
+  const W = 600, H = 660, L = 150, R = 60, TOP = 18, BOT = 18;
+  const svg = d3.select("#stream").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet")
+    .attr("role", "img").attr("aria-label", "Streamgraph of U.S. wooden bedroom furniture imports by country, 2010 to 2025");
+  const y = d3.scaleLinear([2010, 2025], [TOP, H - BOT]);
+  const series = d3.stack().keys(COUNTRIES).offset(d3.stackOffsetSilhouette).order(d3.stackOrderNone)(IMPORTS);
+  const maxT = d3.max(IMPORTS, total) / 2 * 1.04;
+  const x = d3.scaleLinear([-maxT, maxT], [L + 40, W - R - 10]);
+  const area = d3.area().y(d => y(d.data.year)).x0(d => x(d[0])).x1(d => x(d[1])).curve(d3.curveBasis);
+
+  [2010, 2013, 2016, 2019, 2022, 2025].forEach(yr => {
+    svg.append("line").attr("class", "gridline").attr("x1", L + 10).attr("x2", W - 46).attr("y1", y(yr)).attr("y2", y(yr)).attr("stroke-dasharray", "2 4");
+    svg.append("text").attr("class", "axis-label").attr("x", W - 4).attr("y", y(yr) + 4).attr("text-anchor", "end").text(yr);
+  });
+  const paths = svg.append("g").selectAll("path").data(series).join("path")
+    .attr("d", area).attr("fill", s => s.key === "Vietnam" ? css("--ember-soft") : ccol(s.key)).attr("stroke", css("--card")).attr("stroke-width", 1.5).attr("class", "fade")
+    .style("cursor", "crosshair")
+    .on("mousemove", (ev, s) => {
+      const [, py] = d3.pointer(ev, svg.node());
+      const yr = Math.max(2010, Math.min(2025, Math.round(y.invert(py))));
+      const row = IMPORTS.find(r => r.year === yr);
+      showTip(`<b>${s.key}</b> · ${yr}<br>${fmtM(row[s.key])} <span class="m">(${(100 * row[s.key] / total(row)).toFixed(1)}% of imports)</span>`, ev);
+    })
+    .on("mouseleave", hideTip);
+
+  // direct labels with leaders, staggered like the Figma layout
+  const centerAt = (key, yr) => {
+    const s = series.find(z => z.key === key), i = Math.min(Math.floor(yr - 2010), 14), t = yr - 2010 - i;
+    const a = s[i], b = s[i + 1], m = p => (p[0] + p[1]) / 2;
+    return x(m(a) + (m(b) - m(a)) * t);
+  };
+  const order = ["Vietnam", "Other", "Malaysia", "Indonesia", "China", "Canada"];
+  const labels = svg.append("g");
+  order.forEach((k, i) => {
+    const yr = 2011.2 + i * 0.75, ly = y(yr), tx = centerAt(k, yr);
+    const g = labels.append("g").attr("class", "fade").attr("data-k", k);
+    g.append("line").attr("x1", L - 2).attr("x2", tx).attr("y1", ly).attr("y2", ly).attr("stroke", css("--ink")).attr("stroke-width", 0.8);
+    g.append("circle").attr("cx", L - 8).attr("cy", ly).attr("r", 6).attr("fill", ccol(k)).attr("stroke", css("--ink")).attr("stroke-width", 0.8);
+    g.append("text").attr("class", "direct-label").attr("x", L - 20).attr("y", ly + 4.5).attr("text-anchor", "end").text(k);
+  });
+  const ann = svg.append("g").attr("class", "fade").style("opacity", 0);
+  ann.append("text").attr("class", "annot-strong").attr("x", L - 20).attr("y", y(2021.4)).attr("text-anchor", "end").text("Vietnam's share");
+  ann.append("text").attr("class", "annot").attr("x", L - 20).attr("y", y(2021.4) + 18).attr("text-anchor", "end").text("34% in 2010");
+  ann.append("text").attr("class", "annot").attr("x", L - 20).attr("y", y(2021.4) + 36).attr("text-anchor", "end").text("55% in 2025");
+
+  return {
+    set(state) {
+      const hi = state === "vietnam" ? "Vietnam" : null;
+      paths.style("opacity", s => !hi || s.key === hi ? 1 : 0.28);
+      labels.selectAll("g").style("opacity", function () { return !hi || this.dataset.k === hi ? 1 : 0.35; });
+      ann.style("opacity", hi ? 1 : 0);
+    }
+  };
+})();
+
+/* ================= CHART 2: IMPORT LINES ================= */
+const lines = (() => {
+  const W = 640, H = 420, L = 48, R = 104, TOP = 16, BOT = 34;
+  const svg = d3.select("#lines").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet")
+    .attr("role", "img").attr("aria-label", "Line chart of import value by country, 2010 to 2025");
+  const x = d3.scaleLinear([2010, 2025], [L, W - R]);
+  const y = d3.scaleLinear([0, 2500], [H - BOT, TOP]);
+  y.ticks(5).forEach(t => {
+    svg.append("line").attr("class", "gridline").attr("x1", L).attr("x2", W - R).attr("y1", y(t)).attr("y2", y(t));
+    svg.append("text").attr("class", "axis-label").attr("x", L - 8).attr("y", y(t) + 4).attr("text-anchor", "end").text(t.toLocaleString("en-US"));
+  });
+  [2010, 2013, 2016, 2019, 2022, 2025].forEach(yr => svg.append("text").attr("class", "axis-label").attr("x", x(yr)).attr("y", H - 10).attr("text-anchor", "middle").text(yr));
+  const line = d3.line().x(d => x(d.year)).y(d => y(d.v)).curve(d3.curveMonotoneX);
+  const data = COUNTRIES.map(k => ({ k, pts: IMPORTS.map(r => ({ year: r.year, v: r[k] })) }));
+  const g = svg.append("g");
+  const paths = g.selectAll("path").data(data).join("path")
+    .attr("d", d => line(d.pts)).attr("fill", "none").attr("stroke", d => ccol(d.k))
+    .attr("stroke-width", d => d.k === "Vietnam" || d.k === "China" ? 2.75 : 2).attr("stroke-linecap", "round").attr("class", "fade");
+  paths.each(function () { const len = this.getTotalLength(); this.style.strokeDasharray = len; this.style.strokeDashoffset = len; this.dataset.len = len; });
+  // end labels, nudged apart
+  const ends = data.map(d => ({ k: d.k, v: d.pts[15].v, y: y(d.pts[15].v) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  const endG = svg.append("g");
+  ends.forEach(e => {
+    const eg = endG.append("g").attr("class", "fade").attr("data-k", e.k).style("opacity", 0);
+    eg.append("circle").attr("cx", x(2025)).attr("cy", y(e.v)).attr("r", 4).attr("fill", ccol(e.k)).attr("stroke", css("--card")).attr("stroke-width", 1.5);
+    eg.append("text").attr("class", "direct-label").attr("x", x(2025) + 10).attr("y", e.y + 4.5).text(e.k).style("font-weight", e.k === "Vietnam" || e.k === "China" ? 600 : 400);
+  });
+  const ann = svg.append("g").attr("class", "fade").style("opacity", 0);
+  const pk = IMPORTS.find(r => r.year === 2022);
+  ann.append("circle").attr("cx", x(2022)).attr("cy", y(pk.Vietnam)).attr("r", 4.5).attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 1.2);
+  ann.append("text").attr("class", "annot-strong").attr("x", x(2022) - 8).attr("y", y(pk.Vietnam) - 8).attr("text-anchor", "end").text("Peak: $2.38 billion, 2022");
+  ann.append("path").attr("d", `M${x(2010) + 4},${y(2150) + 6} L${x(2010) + 4},${y(692) - 6}`).attr("stroke", css("--ink")).attr("stroke-width", 0.8).attr("fill", "none");
+  ann.append("circle").attr("cx", x(2010)).attr("cy", y(692)).attr("r", 4.5).attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 1.2);
+  ann.append("text").attr("class", "annot-strong").attr("x", x(2010) + 10).attr("y", y(2300)).text("China: −88%");
+  ann.append("text").attr("class", "annot").attr("x", x(2010) + 10).attr("y", y(2300) + 16).text("$692M in 2010 → $85M in 2025");
+
+  // crosshair + tooltip
+  const cross = svg.append("line").attr("y1", TOP).attr("y2", H - BOT).attr("stroke", css("--muted")).attr("stroke-width", 1).attr("stroke-dasharray", "3 3").style("opacity", 0);
+  svg.append("rect").attr("x", L).attr("y", TOP).attr("width", W - R - L).attr("height", H - BOT - TOP).attr("fill", "transparent")
+    .on("mousemove", ev => {
+      const [px] = d3.pointer(ev, svg.node()); const yr = Math.round(x.invert(px)); const r = IMPORTS.find(d => d.year === yr); if (!r) return;
+      cross.attr("x1", x(yr)).attr("x2", x(yr)).style("opacity", 1);
+      const rows = COUNTRIES.map(k => [k, r[k]]).sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<tr><td><i class="swatch" style="background:${ccol(k)}"></i>${k}</td><td>${fmtM(v)}</td></tr>`).join("");
+      showTip(`<b>${yr}</b><table>${rows}</table>`, ev);
+    })
+    .on("mouseleave", () => { cross.style("opacity", 0); hideTip(); });
+
+  let drawn = false;
+  function draw() {
+    if (drawn) return; drawn = true;
+    paths.each(function (d, i) {
+      gsap.to(this, { strokeDashoffset: 0, duration: T(1.6) / 1, delay: RM ? 0 : i * 0.08, ease: "power2.out" });
+    });
+    endG.selectAll("g").each(function (d, i) { gsap.to(this, { opacity: 1, duration: T(0.5), delay: RM ? 0 : 1.2 + i * 0.05 }); });
+  }
+  return {
+    init() { /* axes only until the first step scrolls in */ },
+    set(state) {
+      draw();
+      const focus = state === "focus" || state === "annotate";
+      paths.style("opacity", d => !focus || d.k === "Vietnam" || d.k === "China" ? 1 : 0.22);
+      endG.selectAll("g").style("opacity", function () { return !drawn ? 0 : (!focus || this.dataset.k === "Vietnam" || this.dataset.k === "China" ? 1 : 0.35); });
+      ann.style("opacity", state === "annotate" ? 1 : 0);
+    }
+  };
+})();
+
+/* ================= CHART 3: PRICES (beeswarm, log scale) ================= */
+const prices = (() => {
+  const W = 640, H = 340, L = 112, R = 18;
+  const svg = d3.select("#prices").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet")
+    .attr("role", "img").attr("aria-label", "Dot plot of dresser asking prices, secondhand versus new, by material, log scale");
+  const x = d3.scaleLog([40, 3000], [L, W - R]);
+  const rows = [
+    { key: "secondhand", label: "Secondhand", sub: "Marketplace", data: toRows(MARKET, "Marketplace"), y: 120, col: css("--ochre"), text: css("--ochre-text") },
+    { key: "new", label: "New", sub: "Online retail", data: toRows(ONLINE, "Online retail"), y: 262, col: css("--teal"), text: css("--teal") },
+  ];
+  [50, 100, 200, 500, 1000, 2000].forEach(t => {
+    svg.append("line").attr("class", "gridline").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 50).attr("y2", H - 28);
+    svg.append("text").attr("class", "axis-label").attr("x", x(t)).attr("y", H - 8).attr("text-anchor", "middle").text(fmtUSD(t));
+  });
+  const rad = 6;
+  function swarm(data, cy) {
+    const placed = [];
+    [...data].sort((a, b) => a.price - b.price).forEach(d => {
+      const px = x(d.price);
+      for (let k = 0; ; k++) {
+        const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (rad * 2 + 1.5), py = cy + off;
+        if (placed.every(p => (p.px - px) ** 2 + (p.py - py) ** 2 >= (rad * 2 + 1.5) ** 2)) { placed.push({ ...d, px, py }); break; }
+      }
+    });
+    return placed;
+  }
+  const median = a => { const s = a.map(d => d.price).sort((p, q) => p - q), m = s.length / 2; return s.length % 2 ? s[Math.floor(m)] : (s[m - 1] + s[m]) / 2; };
+  const groups = {}, meds = {}, medVals = {};
+  rows.forEach(r => {
+    const g = groups[r.key] = svg.append("g").attr("class", "fade");
+    g.append("text").attr("x", L - 18).attr("y", r.y - 2).attr("text-anchor", "end").style("font-size", "15px").style("font-weight", 600).attr("fill", r.text).text(r.label);
+    g.append("text").attr("class", "axis-label").attr("x", L - 18).attr("y", r.y + 15).attr("text-anchor", "end").text(r.sub);
+    swarm(r.data, r.y).forEach(d => {
+      g.append("circle").attr("cx", d.px).attr("cy", d.py).attr("r", d.solid ? rad : rad - 1)
+        .attr("fill", d.solid ? r.col : css("--card")).attr("stroke", r.col).attr("stroke-width", d.solid ? 0 : 2)
+        .style("cursor", "pointer")
+        .on("mouseenter", function () { d3.select(this).attr("stroke", css("--ink")).attr("stroke-width", 2); })
+        .on("mousemove", ev => showTip(`<b>${d.name}</b><br>${fmtUSD(d.price)} · ${d.material}<br><span class="m">${d.src}</span>`, ev))
+        .on("mouseleave", function () { d3.select(this).attr("stroke", r.col).attr("stroke-width", d.solid ? 0 : 2); hideTip(); });
+    });
+    const m = meds[r.key] = svg.append("g").attr("class", "fade").style("opacity", 0);
+    [{ solid: true, name: "Solid wood" }, { solid: false, name: "Particleboard" }].forEach(gm => {
+      const v = median(r.data.filter(d => d.solid === gm.solid)), mx = x(v), my = r.y - 46;
+      medVals[r.key + (gm.solid ? "S" : "P")] = { v, mx, my };
+      m.append("line").attr("x1", mx).attr("x2", mx).attr("y1", my + 9).attr("y2", r.y + 30).attr("stroke", css("--ink")).attr("stroke-dasharray", "2 3");
+      m.append("rect").attr("x", mx - 6).attr("y", my - 6).attr("width", 12).attr("height", 12).attr("transform", `rotate(45 ${mx} ${my})`)
+        .attr("fill", gm.solid ? css("--ink") : css("--card")).attr("stroke", css("--ink")).attr("stroke-width", 1.8);
+      m.append("text").attr("x", mx).attr("y", my - 13).attr("text-anchor", "middle").style("font-size", "12.5px").attr("fill", css("--ink"))
+        .html(`${gm.name} <tspan font-weight="600">${fmtUSD(v)}</tspan>`);
+    });
+  });
+  const q = svg.append("g").attr("class", "fade").style("opacity", 0);
+  const a = medVals.secondhandS, b = medVals.newS, qy = 172;
+  q.append("path").attr("d", `M${a.mx},${qy} H${b.mx}`).attr("stroke", css("--ink")).attr("stroke-width", 1.2).attr("marker-end", "url(#arrow)");
+  svg.append("defs").append("marker").attr("id", "arrow").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
+    .append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", css("--ink"));
+  q.append("text").attr("class", "annot-strong").attr("x", (a.mx + b.mx) / 2).attr("y", qy - 7).attr("text-anchor", "middle").text("4.2× the price new");
+  return {
+    set(state) {
+      groups.secondhand.style("opacity", 1);
+      groups.new.style("opacity", state === "secondhand" ? 0.08 : 1);
+      const showMed = state === "medians" || state === "quarter";
+      meds.secondhand.style("opacity", showMed ? 1 : 0); meds.new.style("opacity", showMed ? 1 : 0);
+      q.style("opacity", state === "quarter" ? 1 : 0);
+    }
+  };
+})();
+
+/* ================= CHART 4: MATERIALS (exploded dresser + bar) ================= */
+const materials = (() => {
+  const svg = d3.select("#materials").append("svg").attr("viewBox", "-16 -15 152 123").attr("preserveAspectRatio", "xMidYMid meet")
+    .attr("role", "img").attr("aria-label", "Exploded view of a dresser with its materials labeled");
+  svg.append("image").attr("href", "assets/exploded.webp").attr("x", 0).attr("y", 0).attr("width", 100).attr("height", 98.3);
+  // positions measured from the Figma layout, in % of the illustration
+  const CALL = [
+    { key: "Particleboard", label: "Particleboard or MDF", a: [46.9, 1.6], b: [46.9, -7.4], t: [46.3, -9.2], anchor: "start" },
+    { key: "Solid wood", label: "Solid wood", a: [92.2, 17.6], b: [99.7, 13.2], t: [101.4, 13.0], anchor: "start" },
+    { key: "Plastic", label: "Plastic", a: [21.5, 52.3], b: [-2.4, 47.2], t: [-3.2, 48.2], anchor: "end" },
+    { key: "Other", label: "Other materials", a: [101.5, 46.5], b: [110.2, 46.5], t: [111.4, 47.6], anchor: "start" },
+    { key: "Metal", label: "Metal", a: [23.1, 86.8], b: [10.3, 101], t: [2.3, 104.2], anchor: "start" },
+  ];
+  const cg = svg.append("g").attr("class", "fade").style("opacity", 0);
+  const callouts = cg.selectAll("g").data(CALL).join("g").attr("class", "fade");
+  callouts.append("line").attr("x1", d => d.a[0]).attr("y1", d => d.a[1]).attr("x2", d => d.b[0]).attr("y2", d => d.b[1]).attr("stroke", css("--ink")).attr("stroke-width", 0.25);
+  callouts.append("circle").attr("cx", d => d.a[0]).attr("cy", d => d.a[1]).attr("r", 0.9).attr("fill", d => css(MATERIALS.find(m => m.key === d.key).col)).attr("stroke", css("--ink")).attr("stroke-width", 0.25);
+  callouts.append("text").attr("x", d => d.t[0]).attr("y", d => d.t[1]).attr("text-anchor", d => d.anchor).style("font-size", "3.1px").attr("fill", css("--ink")).text(d => d.label);
+
+  const bar = document.getElementById("mat-bar"), labels = document.getElementById("mat-labels"), legend = document.getElementById("mat-legend");
+  MATERIALS.forEach(m => {
+    const b = document.createElement("button"); b.type = "button"; b.style.flex = `${m.pct} 1 0`; b.style.minWidth = "6px"; b.style.background = css(m.col);
+    b.dataset.k = m.key; b.setAttribute("aria-label", `${m.label}, ${m.pct}% of dresser mass`);
+    b.addEventListener("mousemove", ev => showTip(`<b>${m.label}</b><br>${m.pct}% of dresser mass`, ev));
+    b.addEventListener("mouseleave", hideTip);
+    b.addEventListener("click", () => goToStep(document.getElementById("mat-" + m.key)));
+    bar.appendChild(b);
+    const l = document.createElement("button"); l.type = "button"; l.dataset.k = m.key; l.textContent = `${m.label} ${m.pct}%`;
+    l.addEventListener("click", () => goToStep(document.getElementById("mat-" + m.key)));
+    labels.appendChild(l);
+  });
+  const sub = document.getElementById("mat-sub");
+  return {
+    set(state) {
+      const focus = state.startsWith("m:") ? state.slice(2) : null;
+      cg.style("opacity", state === "plain" ? 0 : 1);
+      callouts.style("opacity", d => !focus || d.key === focus ? 1 : 0.22)
+        .select("text").style("font-weight", d => d.key === focus ? 600 : 400);
+      legend.style.opacity = state === "plain" || state === "callouts" ? 0 : 1;
+      bar.classList.toggle("focus", !!focus);
+      [...bar.children, ...labels.children].forEach(el => el.classList.toggle("on", el.dataset.k === focus));
+      sub.textContent = focus ? "Select a material in the bar to jump to it." : state === "plain" ? "An exploded view of a six-drawer dresser." : "Share of a typical dresser's mass, by material.";
+    }
+  };
+})();
+
+/* ================= CHART 5: RINGS ================= */
+const rings = (() => {
+  const W = 600, H = 300, R = 118;
+  const svg = d3.select("#rings").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet")
+    .attr("role", "img").attr("aria-label", "Two ring charts comparing how many renters and homeowners move");
+  const MIX = [0, 0.2, 0.37, 0.52, 0.65];
+  const tint = (hex, m) => d3.interpolateRgb(hex, "#FFFFFF")(m);
+  const arc = d3.arc().innerRadius(R * 0.7).outerRadius(R).padAngle(0.014).cornerRadius(1.5);
+  const trackArc = d3.arc().innerRadius(R * 0.8).outerRadius(R * 0.9);
+  const groups = [
+    { key: "Renters", cx: 150, col: css("--ochre"), vals: MOVE.Renters },
+    { key: "Homeowners", cx: 450, col: css("--teal"), vals: MOVE.Homeowners },
+  ];
+  const parts = groups.map(gp => {
+    const g = svg.append("g").attr("transform", `translate(${gp.cx},${H / 2 + 6})`);
+    g.append("path").attr("d", trackArc({ startAngle: 0, endAngle: 2 * Math.PI })).attr("fill", css("--empty"));
+    let a0 = 0, cum = 0;
+    const slices = gp.vals.map((v, i) => { const s = { i, v, start: a0, end: a0 + v / 100 * 2 * Math.PI, cum: +(cum += v).toFixed(1) }; a0 = s.end; return s; });
+    const paths = g.selectAll("path.s").data(slices).join("path").attr("class", "s")
+      .attr("fill", d => tint(gp.col, MIX[d.i])).style("cursor", "pointer")
+      .each(function (d) { this._end = d.start; })
+      .attr("d", d => arc({ startAngle: d.start, endAngle: d.start }))
+      .on("mousemove", (ev, d) => showTip(`<b>${gp.key} · Year ${d.i + 1}</b><br>${d.v.toFixed(1)}% move ${d.i ? "for the first time" : "in year one"}${shownYears > 1 ? `<br><span class="m">${d.cum}% have moved by then</span>` : ""}`, ev))
+      .on("mouseleave", hideTip);
+    g.append("text").attr("y", -R - 14).attr("text-anchor", "middle").style("font-size", "15px").style("font-weight", 500).attr("fill", css("--ink")).text(gp.key);
+    const big = g.append("text").attr("y", 6).attr("text-anchor", "middle").style("font-size", "34px").style("font-weight", 600).attr("fill", gp.col);
+    const small = g.append("text").attr("y", 28).attr("text-anchor", "middle").attr("class", "axis-label");
+    return { gp, paths, slices, big, small };
+  });
+  const key = document.getElementById("ring-key");
+  key.innerHTML = `<span>Moved in:</span>` + [0, 1, 2, 3, 4].map(i => `<span><span class="pair"><i style="background:${tint(css("--ochre"), MIX[i])}"></i><i style="background:${tint(css("--teal"), MIX[i])}"></i></span>${i ? "Year " + (i + 1) : "Year 1"}</span>`).join("") + `<span><span class="pair"><i style="background:${css("--empty")};border-radius:2px;height:5px;width:14px;margin-top:3px"></i></span>Not moved</span>`;
+  const title = document.getElementById("ring-title"), sub = document.getElementById("ring-sub");
+  let current = null, shownYears = 1;
+  return {
+    set(state) {
+      if (state === current) return; current = state;
+      const n = state === "y1" ? 1 : 5; shownYears = n;
+      parts.forEach(({ gp, paths, slices, big, small }) => {
+        paths.each(function (d) {
+          const target = d.i < n ? d.end : d.start, from = this._end, el = this;
+          const delay = RM ? 0 : (state === "y5" ? (d.i - 1) * 0.28 : 0);
+          gsap.to({ t: 0 }, { t: 1, duration: T(0.7), delay: Math.max(0, delay), ease: "power2.inOut",
+            onUpdate() { const e = from + (target - from) * this.targets()[0].t; el._end = e; el.setAttribute("d", arc({ startAngle: d.start, endAngle: e })); } });
+        });
+        const pct = n === 1 ? slices[0].v : slices[4].cum;
+        big.text(Math.round(pct) + "%"); small.text(n === 1 ? "in one year" : "within five years");
+      });
+      title.textContent = n === 1 ? "In a single year, about 1 in 6 renters moves" : "Within five years, most renters will have moved. Most homeowners won’t.";
+      sub.textContent = n === 1 ? "Share who moved in the past year, 2023. Hover a slice for each year." : "Estimated share who move at least once in five years, at 2023 yearly rates. Hover a slice for each year.";
+    }
+  };
+})();
+
+/* ================= CHART 6: WAFFLE ================= */
+const waffle = (() => {
+  const N = 11, S = 20, G = 5, W = N * (S + G) - G;
+  const svg = d3.select("#waffle").append("svg").attr("viewBox", `0 0 ${W} ${W}`).attr("preserveAspectRatio", "xMinYMax meet")
+    .attr("role", "img").attr("aria-label", "Waffle chart of furniture waste by how it was managed");
+  const defs = svg.append("defs");
+  const pat = defs.append("pattern").attr("id", "hatch").attr("patternUnits", "userSpaceOnUse").attr("width", 4).attr("height", 4).attr("patternTransform", "rotate(45)");
+  pat.append("rect").attr("width", 4).attr("height", 4).attr("fill", css("--moss"));
+  pat.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 4).attr("stroke", "#FFFFFF").attr("stroke-width", 1.4);
+  const cells = d3.range(N * N).map(i => ({ i, col: i % N, row: N - 1 - Math.floor(i / N) }));
+  const rects = svg.selectAll("rect.c").data(cells).join("rect").attr("class", "c")
+    .attr("x", d => d.col * (S + G)).attr("y", d => d.row * (S + G)).attr("width", S).attr("height", S).attr("rx", 3).attr("fill", css("--empty"));
+  const sliver = svg.append("rect").attr("rx", 1.5).attr("height", S).attr("fill", "url(#hatch)").attr("stroke", css("--moss")).attr("stroke-width", 0.8).style("opacity", 0);
+  const COL = { L: css("--walnut"), C: css("--terra") };
+  // largest-remainder allocation of 100,000-ton units
+  function units(w) {
+    const total = Math.round(w.G / 100), q = { L: w.L / 100, C: w.C / 100 };
+    const fl = { L: Math.floor(q.L), C: Math.floor(q.C) };
+    let left = total - fl.L - fl.C;
+    ["L", "C"].sort((a, b) => (q[b] - fl[b]) - (q[a] - fl[a])).forEach(k => { if (left > 0) { fl[k]++; left--; } });
+    return fl;
+  }
+  const legend = document.getElementById("wlegend");
+  const fmtT = k => k >= 1000 ? (k / 1000).toFixed(2) + " million tons" : (k * 1000).toLocaleString("en-US") + " tons";
+  const stepper = document.getElementById("stepper"), fill = document.getElementById("track-fill");
+  YEARS.forEach(yr => {
+    const b = document.createElement("button"); b.type = "button"; b.dataset.y = yr; b.innerHTML = `<i></i>${yr}`;
+    b.addEventListener("click", () => goToStep(document.querySelector(`#waffle-steps .step[data-state="${yr}"]`)));
+    stepper.appendChild(b);
+  });
+  let cur = null;
+  return {
+    set(yr) {
+      if (yr === cur) return; const prev = cur; cur = yr;
+      const w = WASTE[yr], u = units(w);
+      rects.transition().duration(T(450)).delay(d => RM ? 0 : (prev ? Math.abs(d.i - (u.L + u.C)) * 3 : d.i * 4))
+        .attr("fill", d => d.i < u.L ? COL.L : d.i < u.L + u.C ? COL.C : css("--empty"));
+      const n = u.L + u.C;
+      if (w.R > 0) {
+        // a full grid has no empty square left, so the recycled sliver overlays the edge of the last one
+        const full = n >= cells.length, cell = cells[Math.min(n, cells.length - 1)], frac = Math.max(0.18, w.R / 100);
+        sliver.attr("x", cell.col * (S + G) + (full ? S * (1 - frac) : 0)).attr("y", cell.row * (S + G)).attr("width", S * frac).transition().duration(T(400)).style("opacity", 1);
+      } else sliver.transition().duration(T(200)).style("opacity", 0);
+      document.getElementById("total").textContent = (w.G / 1000).toFixed(1) + " million tons";
+      document.getElementById("total-ctx").textContent = w.ctx;
+      const pct = v => v / w.G * 100;
+      legend.innerHTML = `
+        <div><span class="swatch" style="background:${COL.L}"></span><b style="display:inline">Landfilled</b><small style="display:block;margin-left:20px">${fmtT(w.L)} (${pct(w.L).toFixed(0)}%)</small></div>
+        <div><span class="swatch" style="background:${COL.C}"></span><b style="display:inline">Burned for energy</b><small style="display:block;margin-left:20px">${fmtT(w.C)} (${pct(w.C).toFixed(0)}%)</small></div>
+        <div><span class="swatch" style="background:repeating-linear-gradient(45deg,${css("--moss")} 0 2px,#FFFFFF 2px 3px)"></span><b style="display:inline">Recycled</b><small style="display:block;margin-left:20px">${w.R ? fmtT(w.R) + (pct(w.R) < 0.1 ? " (<0.1%)" : ` (${pct(w.R).toFixed(1)}%)`) : "Not reported"}</small></div>`;
+      const i = YEARS.indexOf(yr);
+      [...stepper.querySelectorAll("button")].forEach(b => b.classList.toggle("on", b.dataset.y === yr));
+      const bs = stepper.querySelectorAll("button"), first = bs[0].getBoundingClientRect(), on = bs[i].getBoundingClientRect(), box = stepper.getBoundingClientRect();
+      fill.style.width = Math.max(0, (on.left + (i === bs.length - 1 ? on.width - 6 : on.width / 2)) - (first.left + 6)) + "px";
+    }
+  };
+})();
+
+/* ================= SCROLL CHOREOGRAPHY ================= */
+// Purchase: the flat-pack pieces give way to the finished dresser on the last paragraph
+const build = (() => {
+  const flat = document.getElementById("build-flat"), done = document.getElementById("build-done");
+  return { set(state) { const b = state === "built"; flat.style.opacity = b ? 0 : 1; done.style.opacity = b ? 1 : 0; } };
+})();
+const CHARTS = { stream, lines, prices, materials, rings, waffle, build };
+function goToStep(step) {
+  if (!step) return;
+  const r = step.getBoundingClientRect();
+  const target = scrollY + r.top + r.height / 2 - innerHeight * 0.5;
+  window.scrollTo({ top: target, behavior: RM ? "auto" : "smooth" });
+}
+
+function buildScroll() {
+  // text steps: fade and rise in, hold, fade out as they leave
+  document.querySelectorAll(".step").forEach(step => {
+    const body = step.querySelector(".step-body");
+    if (RM) return;
+    // on phones the steps slide over the pinned chart, so they fade out completely
+    const narrow = matchMedia("(max-width: 860px)").matches, dim = narrow ? 0 : 0.12;
+    const tl = gsap.timeline({ scrollTrigger: narrow
+      ? { trigger: body, start: "top 98%", end: "bottom 66%", scrub: 0.3 }   // gone before it reaches the pinned chart
+      : { trigger: step, start: "top 88%", end: "bottom 12%", scrub: 0.6 } });
+    tl.fromTo(body, { opacity: dim, y: 36 }, { opacity: 1, y: 0, ease: "power1.out", duration: 0.32 })
+      .to(body, { opacity: 1, duration: 0.36 })
+      .to(body, { opacity: dim, y: -24, ease: "power1.in", duration: 0.32 });
+  });
+  // pinned charts: the stage fades up when its scrolly arrives, fades back when it leaves
+  document.querySelectorAll(".scrolly").forEach(sc => {
+    const stage = sc.querySelector(".stage > *");
+    if (!RM) gsap.fromTo(stage, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: "power2.out",
+      scrollTrigger: { trigger: sc, start: "top 72%", end: "bottom 30%", toggleActions: "play reverse play reverse" } });
+    const chart = CHARTS[sc.dataset.chart];
+    if (!chart) return;
+    const steps = [...sc.querySelectorAll(".step[data-state]")];
+    // the step whose top has crossed the reading line drives the chart; robust to fast scrolls and jumps
+    let shown = null;
+    const pick = () => {
+      const line = innerHeight * 0.58;
+      let cur = null;
+      for (const st of steps) if (st.getBoundingClientRect().top <= line) cur = st;
+      if (!cur) { if (chart.init) return; cur = steps[0]; }
+      if (cur !== shown) { shown = cur; chart.set(cur.dataset.state); }
+    };
+    ScrollTrigger.create({ trigger: sc, start: "top bottom", end: "bottom top", onUpdate: pick, onToggle: pick, onRefresh: pick });
+    // initial state so the card is never empty
+    if (chart.init) chart.init(); else chart.set(steps[0].dataset.state);
+  });
+  // chapter bar: active chapter + reading progress
+  const links = [...document.querySelectorAll(".bar nav a")];
+  document.querySelectorAll(".chapter").forEach(ch => ScrollTrigger.create({
+    trigger: ch, start: "top 50%", end: "bottom 50%",
+    onToggle: self => { if (self.isActive) links.forEach(a => a.classList.toggle("active", a.dataset.ch === ch.id)); },
+  }));
+  const prog = document.getElementById("progress");
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => { prog.style.transform = `scaleX(${self.progress})`; } });
+  links.forEach(a => a.addEventListener("click", ev => {
+    ev.preventDefault();
+    const el = document.getElementById(a.dataset.ch);
+    window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - 8, behavior: RM ? "auto" : "smooth" });
+  }));
+}
+
+/* ================= LANDING GATE ================= */
+const landing = document.getElementById("landing"), bar = document.getElementById("bar"), root = document.documentElement;
+document.getElementById("start").addEventListener("click", () => {
+  window.scrollTo(0, 0);
+  gsap.to(landing, { autoAlpha: 0, y: -16, duration: T(0.7), ease: "power2.inOut", onComplete() {
+    landing.hidden = true; root.classList.remove("gated"); bar.classList.add("on");
+    ScrollTrigger.refresh();
+    const first = document.querySelector("#construction .chapter-head");
+    gsap.fromTo(first, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: T(0.9), ease: "power2.out" });
+  } });
+});
+document.getElementById("home").addEventListener("click", () => {
+  landing.hidden = false; root.classList.add("gated"); bar.classList.remove("on");
+  gsap.fromTo(landing, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: T(0.6), ease: "power2.out" });
+});
+// closing paragraphs fade and rise in one by one, and fade back if you scroll up past them
+document.querySelectorAll(".closing-body p").forEach(p => {
+  if (RM) return;
+  gsap.fromTo(p, { autoAlpha: 0.12, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out",
+    scrollTrigger: { trigger: p, start: "top 86%", toggleActions: "play none none reverse" } });
+});
+// resource cards rise in, staggered
+document.querySelectorAll(".res-card").forEach((c, i) => {
+  if (RM) return;
+  gsap.fromTo(c, { autoAlpha: 0.12, y: 32 }, { autoAlpha: 1, y: 0, duration: 0.9, delay: (i % 3) * 0.12, ease: "power2.out",
+    scrollTrigger: { trigger: ".res-grid", start: "top 84%", toggleActions: "play none none reverse" } });
+});
+// chapter heads fade up as they arrive
+document.querySelectorAll(".chapter-head").forEach(h => {
+  if (RM) return;
+  gsap.fromTo(h, { autoAlpha: 0.15, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, ease: "power2.out",
+    scrollTrigger: { trigger: h, start: "top 82%", toggleActions: "play none none reverse" } });
+});
+
+buildScroll();
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+
 </html>
